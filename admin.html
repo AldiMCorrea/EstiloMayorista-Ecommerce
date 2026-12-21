@@ -295,7 +295,7 @@ $('#bLink').onclick = async () => {
   if (!email){ $('#lMsg').textContent = 'Escribí tu mail primero.'; return; }
   const { error } = await db.auth.signInWithOtp({ email, options:{ shouldCreateUser:false, emailRedirectTo: location.href.split('#')[0] } });
   $('#lMsg').className = error ? 'msg err' : 'msg';
-  $('#lMsg').textContent = error ? 'No pudimos mandar el link. ¿El mail está bien?' : 'Listo: revisá tu mail y tocá el link para entrar.';
+  $('#lMsg').textContent = !error ? 'Listo: revisá tu mail y tocá el link para entrar.' : (error.status === 429 || /rate limit|seconds/i.test(error.message)) ? 'Ya mandamos varios links hace poco: esperá un rato (hasta 1 hora) y probá de nuevo. Mientras, usá el último link que te llegó.' : 'No pudimos mandar el link. ¿El mail está bien?';
 };
 $('#salir').onclick = async () => { await db.auth.signOut(); location.reload(); };
 db.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' && $('#vApp').hidden) arrancar(); });
