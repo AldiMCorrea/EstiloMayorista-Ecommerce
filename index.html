@@ -439,7 +439,7 @@
       <div class="box" style="--x:.56;--y:.5"><div class="f fr"><img src="img/auriculares.jpg" alt=""></div><div class="f bk"><img src="img/termo.jpg" alt=""></div><div class="f rt"><img src="img/globos.jpg" alt=""></div><div class="f lt"><img src="img/frasco.jpg" alt=""></div><div class="f tp"></div><div class="f bt"></div></div>
       <div class="box" style="--x:0;--y:-.53;--r:20deg"><div class="f fr"><img src="img/oso.jpg" alt=""></div><div class="f bk"><img src="img/cuadernos.jpg" alt=""></div><div class="f rt"><img src="img/luces.jpg" alt=""></div><div class="f lt"><img src="img/tuppers.jpg" alt=""></div><div class="f tp"></div><div class="f bt"></div></div>
     </div></div>
-    <div class="chip c1">Peluche oso 30 cm<b class="num">$7.800</b><em>Envío en el día por Uber Moto</em></div>
+    <div class="chip c1" id="chipP" hidden><span id="chipN"></span><b class="num" id="chipV"></b><em>Envío en el día por Uber Moto</em></div>
     <div class="chip c2">Tu pedido por WhatsApp<b>Rocío te confirma</b></div>
   </div>
 </section>
@@ -1021,6 +1021,8 @@ function fotosPortada(){
   const imgs = document.querySelectorAll('.box img');
   const top = P.filter(p => p.foto && !p.ag).sort((a,b) => b.clics - a.clics).slice(0, imgs.length);
   imgs.forEach((im, i) => { if (top[i]){ im.src = FOTO(top[i].foto); im.alt = ''; } });
+  const p = top.find(x => x.n.length <= 32) || top[0];
+  if (p){ $('#chipN').textContent = p.n; $('#chipV').textContent = '$' + p.p.toLocaleString('es-AR'); $('#chipP').hidden = false; }
 }
 cargar().then(() => { pintarRubros(); pintarPromo(); pintarAviso(); pintarDestacados(); fotosPortada(); render(); drawCart(); })
   .catch(() => { $('#grid').innerHTML = `<p class="loading">No pudimos cargar los productos. Recargá la página o escribile a Rocío por <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>.</p>`; });
