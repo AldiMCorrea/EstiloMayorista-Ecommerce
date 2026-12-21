@@ -643,6 +643,8 @@ const WA = '5493875495732'; // WhatsApp de Rocío
 const SB = 'https://jmoedglbklovlvefnjph.supabase.co';
 const KEY = 'sb_publishable_S4kpRETWTyu-_AdTHacGtA_KhlvJX42'; // clave pública: solo lee el catálogo (RLS)
 const FOTO = f => `${SB}/storage/v1/object/public/productos/${encodeURIComponent(f)}`;
+// Miniatura liviana (400 px, ~20 KB) para grillas; si falta, se usa la foto original
+const MINI = f => FOTO('m-' + f.replace(/\.[a-z0-9]+$/i, '') + '.jpg');
 // Textos cortos para la grilla de rubros (el nombre viene de la base)
 const RD = {jugueteria:'Peluches, autitos, muñecas',bazar:'Vajilla, moldes, termos',lenceria:'Fajas, bodys, lencería',fiestas:'Globos, cumple, Navidad',libreria:'Escolar y sets de arte',belleza:'Uñas, pelo, cuidado',hogar:'Luces, orden, deco',herramientas:'Kits, llaves, jardín',tecnologia:'Cables, audio, soportes',mascotas:'Juguetes y accesorios',verano:'Pileta, camping, pesca',vehiculos:'Soportes y accesorios',limpieza:'Mopas, trampas, ropa',varios:'Un poco de todo'};
 let RUBROS = [], P = [], SUBS = [], AJ = {};
@@ -699,8 +701,8 @@ const ICO = {
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k] || ICO.box}</svg>`;
 // "Foto próximamente": producto sin foto o foto que no carga
 const PH = '<div class="ph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 14 24 24 6 14Z" fill="url(#gT)"/><path d="M6 14 24 24V44L6 34Z" fill="url(#gL)"/><path d="M42 14 24 24V44L42 34Z" fill="url(#gR)"/><path d="M6 14 24 24 42 14" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".45" stroke-linejoin="round"/><path d="M24 24.3V44" stroke="#fff" stroke-opacity=".4" stroke-width=".4"/><path d="M13.2 10 16.8 8 34.8 18 31.2 20Z" fill="#c3a8ff"/><path d="M31.2 20 34.8 18V38L31.2 40Z" fill="#c3a8ff"/><path d="M31.2 20 34.8 18V38L31.2 40Z" fill="#000" fill-opacity=".24"/><path d="M13.2 10 31.2 20" stroke="#fff" stroke-opacity=".45" stroke-width=".35"/></svg>Foto próximamente</div>';
-function sinFoto(img){ const d = document.createElement('div'); d.innerHTML = PH; img.replaceWith(d.firstChild); }
-const foto = (f, alt) => f ? `<img src="${FOTO(f)}" alt="${esc(alt)}" loading="lazy" onerror="sinFoto(this)">` : PH;
+function sinFoto(img){ if (img.dataset.full){ const f = img.dataset.full; delete img.dataset.full; img.src = f; return; } const d = document.createElement('div'); d.innerHTML = PH; img.replaceWith(d.firstChild); }
+const foto = (f, alt) => f ? `<img src="${MINI(f)}" data-full="${FOTO(f)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="sinFoto(this)">` : PH;
 const sub = id => SUBS.find(x => x.id === id);
 
 function tarjeta(p){
@@ -716,7 +718,7 @@ function tarjeta(p){
 function pintarRubros(){
   const names = RUBROS.map(r => `<span>${esc(r.n)}</span>`).join('');
   $('#marq').innerHTML = names + names;
-  $('#rubrosGrid').innerHTML = RUBROS.map(r => `<button class="rubro" data-f="${r.id}">${r.foto ? `<img src="${FOTO(r.foto)}" alt="" loading="lazy" onerror="sinFoto(this)">` : PH}<div><b>${esc(r.n)}</b><span>${r.c} productos</span></div></button>`).join('');
+  $('#rubrosGrid').innerHTML = RUBROS.map(r => `<button class="rubro" data-f="${r.id}">${r.foto ? `<img src="${MINI(r.foto)}" data-full="${FOTO(r.foto)}" alt="" loading="lazy" decoding="async" onerror="sinFoto(this)">` : PH}<div><b>${esc(r.n)}</b><span>${r.c} productos</span></div></button>`).join('');
   // Menú: lista de categorías a la izquierda
   $('#megaL').innerHTML = `<button class="all" data-cat="all">${ico('box')}Ver todos los productos<span class="n">${P.length}</span></button>` +
     RUBROS.map(r => `<button data-cat="${r.id}">${ico(r.ic)}${esc(r.n)}<span class="n">${r.c}</span></button>`).join('');
@@ -863,7 +865,7 @@ function pintarPromo(){
   $('#promoBtn').textContent = AJ.banner_boton || (r ? 'Ver ' + r.n : 'Ver productos');
   $('#promoBtn').onclick = () => irA({cats: r ? [r.id] : [], sub:null});
   const fotos = P.filter(p => (!r || p.r === r.id) && p.foto && !p.ag).sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics)).slice(0, 3);
-  $('#promoFotos').innerHTML = fotos.map(p => `<img src="${FOTO(p.foto)}" alt="" loading="lazy" onerror="sinFoto(this)">`).join('');
+  $('#promoFotos').innerHTML = fotos.map(p => `<img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" loading="lazy" onerror="sinFoto(this)">`).join('');
   $('#promo').hidden = false;
 }
 
@@ -927,7 +929,7 @@ function drawCart(){
   const list = items();
   const n = list.reduce((a,x) => a + x.q, 0);
   $('#count').hidden = $('#count2').hidden = !n; $('#count').textContent = $('#count2').textContent = n;
-  $('#lines').innerHTML = list.length ? list.map(({p,q}) => `<div class="line"><img src="${FOTO(p.foto)}" alt=""><div><b>${esc(p.n)}</b><small class="num">${money(p.p)} c/u</small><div class="qty"><button data-q="-1" data-id="${p.id}" aria-label="Restar">−</button><span class="num">${q}</span><button data-q="1" data-id="${p.id}" aria-label="Sumar">+</button></div></div><div class="r"><span class="num">${money(p.p*q)}</span><button class="rm" data-rm="${p.id}">Quitar</button></div></div>`).join('')
+  $('#lines').innerHTML = list.length ? list.map(({p,q}) => `<div class="line"><img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)"><div><b>${esc(p.n)}</b><small class="num">${money(p.p)} c/u</small><div class="qty"><button data-q="-1" data-id="${p.id}" aria-label="Restar">−</button><span class="num">${q}</span><button data-q="1" data-id="${p.id}" aria-label="Sumar">+</button></div></div><div class="r"><span class="num">${money(p.p*q)}</span><button class="rm" data-rm="${p.id}">Quitar</button></div></div>`).join('')
     : '<p class="dempty">Tu pedido está vacío.<br>Sumá productos desde la tienda.</p>';
   $('#tot').textContent = $('#tot2').textContent = money(total());
   $('#toForm').disabled = !list.length;
