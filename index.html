@@ -1346,9 +1346,10 @@ function bAccion(k){
 }
 function bResponder(t){
   const f = fold(t), cod = t.toUpperCase().match(/EM-?\s*([A-Z0-9]{4})/);
+  const modo = botEspera; if (modo === 'buscar') botEspera = null;   // después de una búsqueda vuelve a entender preguntas
   if (cod){ const c = 'EM-' + cod[1]; botEspera = null; bDice(`Perfecto, pedido <b>${c}</b>. Rocío tiene el estado al día:<br><a href="${waLink('¡Hola Rocío! Quiero saber cómo va mi pedido ' + c + '.')}" target="_blank" rel="noopener">Consultar a Rocío por WhatsApp →</a>`, () => setTimeout(bOpciones, 600)); return; }
   if (botEspera === 'pedido'){ bDice('Mmm, no encontré un número de pedido. Tiene que ser como <b>EM-7K3Q</b>. Si no lo tenés, Rocío te lo busca por tu nombre:<br><a href="' + waLink('¡Hola Rocío! Quiero saber cómo va mi pedido. Mi nombre es: ') + '" target="_blank" rel="noopener">Escribirle a Rocío →</a>'); return; }
-  if (botEspera !== 'buscar'){
+  if (modo !== 'buscar'){
     if (/envi|envio|uber|moto|andreani|encomienda|llega|demora|cuanto tarda/.test(f)) return bAccion('envios');
     if (/horario|abre|abierto|cierra|retir/.test(f)) return bAccion('horarios');
     if (/pago|pagar|transfer|tarjeta|efectivo|mercado ?pago/.test(f)) return bAccion('pago');
