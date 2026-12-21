@@ -35,9 +35,9 @@
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);transition:background .4s,color .4s;font:400 1.04rem/1.55 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body.lock{overflow:hidden}
+body.noscroll{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}

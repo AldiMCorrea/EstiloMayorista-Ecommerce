@@ -396,6 +396,191 @@
   }
   @media(max-width:900px){.promo-in{grid-template-columns:1fr}.collage{height:200px}.rail{grid-auto-columns:calc((100% - 18px)/2.2)}}
   @media(max-width:640px){.rail{grid-auto-columns:72%}.tools label span{display:none}.tools .found{flex-basis:100%;order:-1;margin:0 0 4px}.mega-r .hd .btn{display:none}}
+
+  /* ===== Cartel de envíos ===== */
+  .strip{position:absolute;top:0;left:0;right:0;z-index:31;height:38px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;font-size:.84rem;color:#140a26;background:linear-gradient(90deg,#e2d6ff,#c3a8ff 50%,#e2d6ff);white-space:nowrap;overflow:hidden}
+  .strip svg{width:17px;height:17px;flex:none}
+  .strip b{font-weight:600}
+  .strip .sep{opacity:.45}
+  @media(max-width:700px){.strip{justify-content:flex-start}.strip .in{display:flex;gap:10px;align-items:center;animation:marq 22s linear infinite;padding-left:100%}.strip .in>*{flex:none}}
+
+  /* ===== Botón Agregar (lila) + animaciones ===== */
+  .add .btn.go{background:linear-gradient(#e2d6ff,#b596ff);color:#140a26;box-shadow:inset 0 1px 0 #f3eeff,inset 0 -6px 12px -8px rgb(40 0 90/.45),0 8px 20px -10px rgb(125 85 240/.7);gap:8px;transition:transform .15s,filter .2s}
+  .add .btn.go svg{width:18px;height:18px}
+  .add .btn.go:hover{filter:brightness(1.05)}
+  .add .btn.go:active{transform:scale(.96)}
+  .add .btn.go.ok{background:linear-gradient(#7ee0a3,#3fbf73);color:#06210f}
+  .card.added{animation:added .6s}
+  @keyframes added{30%{box-shadow:0 0 0 3px #c3a8ff,0 20px 40px -20px rgb(125 85 240/.6)}}
+  .flyer{position:fixed;z-index:90;border-radius:16px;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgb(0 0 0/.3);transition:transform .75s cubic-bezier(.5,-.2,.7,1),opacity .75s}
+  .shake{animation:shake .55s}
+  @keyframes shake{20%{transform:rotate(-12deg) scale(1.12)}40%{transform:rotate(10deg) scale(1.12)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+  .bar .cartBtn svg{width:22px!important;height:22px!important;flex:none}
+  @media(max-width:1100px){.bar .cartBtn{width:46px;height:46px;padding:0}.bar .cartBtn svg{width:23px!important;height:23px!important}}
+
+  /* ===== Quitar con tacho ===== */
+  .rm{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;text-decoration:none!important;color:var(--soft);background:rgb(var(--w)/.06);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:color .2s,background .2s}
+  .rm svg{width:17px;height:17px}
+  .rm:hover{color:#ff6b6b;background:rgb(255 107 107/.12)}
+
+  /* ===== Opciones de entrega con logos ===== */
+  .opt{flex-wrap:nowrap}
+  .opt span{flex:1;min-width:0}
+  .opt .lg{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+  .opt .lg img{display:block;height:18px;width:auto;border-radius:4px;background:#fff;padding:3px 6px;box-sizing:content-box}
+  .opt .lg .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--lila);background:rgb(195 168 255/.14)}
+  .opt .lg .ic svg{width:19px;height:19px}
+  .enc{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 7px;border-radius:10px;background:#fff;color:#1d2b5a;font-size:.68rem;line-height:1.05;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+  .enc svg{width:18px;height:18px;flex:none;color:#1d2b5a}
+  .enc b{display:block;font-weight:700;font-size:.78rem;letter-spacing:.02em}
+  .opt .lg .enc{padding:4px 7px 4px 5px;font-size:.55rem}.opt .lg .enc b{font-size:.62rem}.opt .lg .enc svg{width:14px;height:14px}
+
+  /* ===== Botón verde de WhatsApp ===== */
+  .btn.wa{background:linear-gradient(#3ee07a,#1fae55)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),inset 0 -6px 12px -8px rgb(0 60 20/.5),0 12px 28px -12px rgb(31 174 85/.8)!important;font-size:1.02rem;width:100%}
+  .btn.wa:hover{filter:brightness(1.05)}
+
+  /* ===== Pantalla de pedido enviado ===== */
+  .done{justify-content:flex-start;padding:10px 22px 26px;gap:0;overflow:auto;font-size:.95rem}
+  .done .hero2{width:100%;padding:26px 18px 22px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgb(195 168 255/.28),transparent 70%),rgb(var(--w)/.04);box-shadow:inset 0 0 0 1px var(--line)}
+  .done .ok{margin:0 auto 14px;width:66px;height:66px;font-size:0;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+  .done .ok svg{width:32px;height:32px}
+  .done .ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .35s forwards}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .done h3{font-size:1.5rem;margin:0}
+  .done .code{margin:12px 0 0;display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:99px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);font-size:.88rem}
+  .done .code b{font-size:1rem}
+  .done .copy{border:0;border-radius:99px;padding:5px 10px;font:inherit;font-size:.78rem;font-weight:600;color:#140a26;background:#c3a8ff;cursor:pointer}
+  .done .msg{margin:16px 0 4px;font-size:.92rem;line-height:1.5;color:var(--soft);text-align:left}
+  .done ol{width:100%;margin:14px 0 18px;gap:0}
+  .done li{position:relative;align-items:center;gap:12px;padding:10px 0;font-size:.92rem;color:var(--ink)}
+  .done li::before{width:30px;height:30px;font-size:.82rem;font-weight:600}
+  .done li:first-child::before{background:#c3a8ff;color:#140a26;box-shadow:none}
+  .done li:not(:last-child)::after{content:"";position:absolute;left:15px;top:40px;height:calc(100% - 30px);width:1px;background:var(--line2)}
+  .done li small{display:block;color:var(--dim);font-size:.8rem}
+  .done .acts2{display:grid;gap:10px;width:100%}
+  .done .acts2 .btn{width:100%;font-size:.95rem;padding:13px 18px}
+
+  /* ===== Logos en portada ===== */
+  .facts{flex-wrap:wrap;align-items:flex-start;max-width:720px;row-gap:22px}
+  .facts .lgs{display:flex;align-items:center;gap:6px;height:32px;margin-bottom:6px}
+  .facts .lgs img{height:20px;width:auto;border-radius:5px;background:#fff;padding:4px 8px;box-sizing:content-box}
+  .facts .lgs .enc{padding:4px 8px 4px 6px;font-size:.56rem}.facts .lgs .enc b{font-size:.64rem}.facts .lgs .enc svg{width:15px;height:15px}
+  .facts span{display:block}
+
+  /* ===== Cómo comprar animado ===== */
+  #como li{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--i) * 110ms)}
+  #como li.vis{opacity:1;transform:none}
+  #como li::before{position:relative;background:linear-gradient(90deg,var(--lila),var(--lila)) no-repeat 0 -1px/0 2px;transition:background-size 1s calc(var(--i) * 110ms + .2s)}
+  #como li.vis::before{background-size:100% 2px}
+  #como .si{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;color:var(--lila);background:rgb(195 168 255/.12);box-shadow:inset 0 0 0 1px rgb(195 168 255/.25)}
+  #como .si svg{width:22px;height:22px}
+  #como li.vis .si{animation:hop .9s calc(var(--i) * 110ms + .25s) both}
+  @keyframes hop{0%{transform:scale(.4) rotate(-20deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
+  #como li:hover .si{animation:wig .6s}
+  @keyframes wig{30%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+
+  /* ===== Mapas de retiro ===== */
+  .maps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  .map{border-radius:24px;overflow:hidden;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+  .map iframe{display:block;width:100%;height:240px;border:0;filter:saturate(.85)}
+  :root:not([data-theme="light"]) .map iframe{filter:invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95)}
+  .map div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+  .map b{font-weight:500}.map small{display:block;color:var(--soft);font-size:.85rem}
+  .map a{font-size:.85rem;color:var(--lila);white-space:nowrap}
+  @media(max-width:700px){.maps{grid-template-columns:1fr}.map iframe{height:200px}}
+  .ship .logos .enc{font-size:.6rem}.ship .logos .enc b{font-size:.7rem}
+
+  /* ===== Pie: privacidad y créditos ===== */
+  .credit{align-items:center}
+  .credit .mk{display:inline-flex;align-items:center;gap:10px;color:var(--soft);text-decoration:none!important}
+  .credit .aurx{height:30px;width:auto;color:var(--ink);margin:-6px -10px}
+  .credit .mk span{text-decoration:underline;text-underline-offset:3px}
+  .credit button{border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+  .pbox .body p{color:var(--soft);font-size:.94rem;margin:0 0 12px;line-height:1.55}
+  .pbox .body h4{margin-top:16px}
+
+  /* ===== Asistente de compra ===== */
+  .botfab{position:fixed;z-index:45;right:20px;bottom:20px;width:66px;height:66px;border:0;border-radius:24px;padding:4px;cursor:pointer;background:rgb(var(--p)/.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line2),0 18px 40px -14px rgb(125 85 240/.65);transition:transform .25s}
+  .botfab:hover{transform:translateY(-3px) rotate(-4deg)}
+  .botfab .robot{width:100%;height:100%;overflow:visible}
+  .botfab .hi{position:absolute;right:74px;bottom:14px;padding:8px 13px;border-radius:14px 14px 4px 14px;white-space:nowrap;font-size:.84rem;font-weight:500;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2),0 10px 24px -12px rgb(0 0 0/.5);animation:hiIn .5s 1.2s both}
+  @keyframes hiIn{from{opacity:0;transform:translateX(8px) scale(.9)}}
+  .robot .rb-eyes{animation:blink 4s infinite;transform-origin:32px 31px}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  .robot .rb-led{animation:led 1.6s infinite}
+  @keyframes led{50%{fill:#7ee0a3}}
+  .robot .rb-arm{transform-origin:53px 36px;animation:wave 3.2s infinite}
+  @keyframes wave{0%,60%,100%{transform:none}70%{transform:rotate(-22deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-16deg)}}
+  .robot{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-2px)}}
+  .botp{position:fixed;z-index:46;right:20px;bottom:98px;width:min(390px,calc(100% - 24px));height:min(620px,calc(100dvh - 130px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2),0 40px 80px -30px rgb(0 0 0/.6);transform-origin:right bottom;animation:botIn .35s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes botIn{from{opacity:0;transform:scale(.85) translateY(14px)}}
+  .botp header{position:static;margin:0;width:auto;border-radius:0;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;color:#140a26;background:linear-gradient(120deg,#e2d6ff,#c3a8ff)}
+  .botp header .robot{width:42px;height:42px;flex:none}
+  .botp header div{flex:1;line-height:1.2}
+  .botp header b{display:block;font-size:1.05rem}
+  .botp header small{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;opacity:.8}
+  .botp header small::before{content:"";width:8px;height:8px;border-radius:50%;background:#1fae55}
+  .botp header .xbtn{color:#140a26;background:rgb(255 255 255/.45);width:36px;height:36px;font-size:1.2rem}
+  .bmsgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+  .bm{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.93rem;line-height:1.45;animation:bmIn .3s both}
+  @keyframes bmIn{from{opacity:0;transform:translateY(6px)}}
+  .bm.bot{align-self:flex-start;border-bottom-left-radius:6px;background:rgb(var(--w)/.06);box-shadow:inset 0 0 0 1px var(--line)}
+  .bm.me{align-self:flex-end;border-bottom-right-radius:6px;color:#140a26;background:#c3a8ff}
+  .bm a{color:var(--lila);text-decoration:underline}
+  .bm.typing{display:flex;gap:4px;padding:14px}
+  .bm.typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:dot 1s infinite}
+  .bm.typing i:nth-child(2){animation-delay:.15s}.bm.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+  .bopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;animation:bmIn .3s both}
+  .bopts button{display:flex;align-items:center;gap:8px;text-align:left;padding:11px 12px;border:0;border-radius:14px;font:inherit;font-size:.84rem;font-weight:500;line-height:1.2;color:var(--ink);background:rgb(var(--w)/.04);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;transition:background .2s,box-shadow .2s}
+  .bopts button:hover{background:rgb(195 168 255/.12);box-shadow:inset 0 0 0 1px var(--lila)}
+  .bopts svg{width:18px;height:18px;flex:none;color:var(--lila)}
+  .bprods{display:grid;gap:8px;animation:bmIn .3s both}
+  .bprod{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:14px;background:rgb(var(--w)/.04);box-shadow:inset 0 0 0 1px var(--line)}
+  .bprod img,.bprod .ph{width:52px;height:52px;border-radius:10px;object-fit:cover}
+  .bprod .ph svg{width:24px;height:24px}
+  .bprod b{display:block;font-weight:500;font-size:.86rem;line-height:1.25}
+  .bprod small{color:var(--soft);font-size:.82rem}
+  .bprod button{border:0;border-radius:99px;padding:8px 12px;font:inherit;font-size:.8rem;font-weight:600;color:#140a26;background:linear-gradient(#e2d6ff,#b596ff);cursor:pointer}
+  .bprod button.ok{background:linear-gradient(#7ee0a3,#3fbf73)}
+  .bmore{justify-self:start;border:0;background:none;font:inherit;font-size:.86rem;color:var(--lila);text-decoration:underline;cursor:pointer;padding:2px 4px}
+  .bin{display:flex;gap:8px;padding:12px;box-shadow:0 -1px 0 var(--line)}
+  .bin input{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;font:inherit;font-size:16px;color:var(--ink);background:rgb(var(--w)/.06);box-shadow:inset 0 0 0 1px var(--line2)}
+  .bin input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--lila)}
+  .bin button{width:46px;height:46px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;color:#140a26;background:#c3a8ff;cursor:pointer}
+  .bin button svg{width:19px;height:19px}
+  .open .botfab,.open .botp{display:none}
+  @media(max-width:1100px){
+    .botfab{right:14px;bottom:96px;width:58px;height:58px;border-radius:20px}
+    .botfab .hi{right:66px;bottom:10px}
+    .botp{z-index:72;left:0;right:0;bottom:0;width:100%;height:min(86dvh,640px);border-radius:26px 26px 0 0;transform-origin:center bottom}
+    .bin{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  }
+
+  /* ===== Filtros en celular: hoja desde abajo, siempre con el botón a la vista ===== */
+  .fbox{max-height:min(760px,calc(100dvh - 36px))}
+  .mega{max-height:min(640px,calc(100dvh - 130px))}
+  @media(max-width:640px){
+    .fmodal{place-items:end center;padding:0}
+    .fbox{width:100%;max-height:88dvh;border-radius:26px 26px 0 0;animation:sheet .35s cubic-bezier(.2,.9,.3,1)}
+    .fbox footer{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+    @keyframes sheet{from{transform:translateY(40px);opacity:0}}
+  }
+  @media(max-width:1100px){.mega{max-height:86dvh}}
+
+  /* ===== Ajustes de entrega y botón ===== */
+  .enc>span{display:block!important;font-size:inherit!important;color:inherit!important;line-height:1.05;font-weight:500}
+  .strip .in{display:flex;align-items:center;gap:10px}
+  .credit{padding-right:84px}
+  .credit .aurx{height:44px;margin:-12px -14px}
+  @media(max-width:1100px){.credit{padding-right:0}}
+  .opt .lg .enc,.facts .lgs .enc{display:inline-flex!important;flex:none;width:auto}
+  .opt.stack{flex-wrap:wrap}
+  .opt.stack .lg{flex-basis:100%;margin:6px 0 0 30px}
+  .df .btn{font-size:1rem;padding:14px 20px}
+  .row.tot b{font-size:1.9rem}
 </style>
 </head>
 <body>
@@ -405,6 +590,8 @@
   <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ececf0"/><stop offset=".55" stop-color="#9c9ba4"/><stop offset="1" stop-color="#66656d"/></linearGradient>
 </defs></svg>
 
+
+<div class="strip" role="note"><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Envíos en <b>Salta Capital – Centro</b> y <b>Córdoba Capital – Barrio Alberdi</b></span><span class="sep">·</span><span>En menos de 24 hs, varía según la demanda</span></div></div>
 
 <header class="bar" id="bar">
   <a href="#" class="brand" aria-label="Estilo Mayorista, inicio">
@@ -428,9 +615,9 @@
     <p class="lead">Juguetes, bazar, librería, belleza y hogar. Armá tu pedido acá y lo coordinamos por WhatsApp. Envíos con Uber Moto en Salta y Córdoba, y a todo el país.</p>
     <div class="acts"><a class="btn" href="#catalogo">Ver productos</a><a class="btn glass" href="#envios">Cómo son los envíos</a></div>
     <div class="facts">
-      <div><b class="num">+1.200</b><span>productos</span></div>
-      <div><b>Uber Moto</b><span>Salta y Córdoba capital</span></div>
-      <div><b>Todo el país</b><span>por Andreani</span></div>
+      <div><b class="num">+2.000</b><span>productos</span></div>
+      <div><div class="lgs"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uber_logo_2018.svg" alt="Uber" height="20"></div><span>Moto en Salta y Córdoba capital</span></div>
+      <div><div class="lgs"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="20"><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></div><span>A todo el país</span></div>
     </div>
   </div>
   <div class="scene" id="scene" aria-hidden="true">
@@ -440,7 +627,7 @@
       <div class="box" style="--x:.56;--y:.5"><div class="f fr"><img src="img/auriculares.jpg" alt=""></div><div class="f bk"><img src="img/termo.jpg" alt=""></div><div class="f rt"><img src="img/globos.jpg" alt=""></div><div class="f lt"><img src="img/frasco.jpg" alt=""></div><div class="f tp"></div><div class="f bt"></div></div>
       <div class="box" style="--x:0;--y:-.53;--r:20deg"><div class="f fr"><img src="img/oso.jpg" alt=""></div><div class="f bk"><img src="img/cuadernos.jpg" alt=""></div><div class="f rt"><img src="img/luces.jpg" alt=""></div><div class="f lt"><img src="img/tuppers.jpg" alt=""></div><div class="f tp"></div><div class="f bt"></div></div>
     </div></div>
-    <div class="chip c1" id="chipP" hidden><span id="chipN"></span><b class="num" id="chipV"></b><em>Envío en el día por Uber Moto</em></div>
+    <div class="chip c1" id="chipP" hidden><span id="chipN"></span><b class="num" id="chipV"></b><em>Uber Moto en menos de 24 hs</em></div>
     <div class="chip c2">Tu pedido por WhatsApp<b>Rocío te confirma</b></div>
   </div>
 </section>
@@ -466,7 +653,7 @@
   <div class="rubros" id="rubrosGrid"></div>
 </section>
 
-<section id="catalogo" class="reveal">
+<section id="catalogo">
   <div class="sh">
     <div><span class="eyebrow">Productos</span><h2 id="catTitle">Todo el catálogo, en un solo lugar.</h2></div>
     <p class="lead">Precios por unidad. Rocío te confirma la disponibilidad por WhatsApp antes de que pagues.</p>
@@ -489,20 +676,20 @@
   <h2 style="margin-top:14px">Simple, por WhatsApp y con una persona real.</h2>
   <p class="lead" style="margin-top:12px">La tienda está abierta las 24 horas. Tu pedido no es una compra hasta que Rocío confirma la disponibilidad.</p>
   <ol>
-    <li><h3>Explorá</h3><p>Buscá por nombre o entrá por categoría y subcategoría.</p></li>
-    <li><h3>Elegí la cantidad</h3><p>Con − y + en cada producto. Sin compra mínima.</p></li>
-    <li><h3>Sumalo al pedido</h3><p>Podés cambiar cantidades o quitar productos antes de seguir.</p></li>
-    <li><h3>Revisá el total</h3><p>Es estimado: el envío y la disponibilidad te los confirma Rocío.</p></li>
-    <li><h3>Retiro o envío</h3><p>Completá nombre, WhatsApp y cómo lo recibís. No hace falta crear cuenta.</p></li>
-    <li><h3>Mandalo por WhatsApp</h3><p>Se abre el chat con Rocío con tu pedido armado y su número.</p></li>
-    <li><h3>Confirmás, transferís y sale</h3><p>Rocío confirma y te pasa los datos. Con la transferencia, sale tu pedido. Después te pedimos una reseña.</p></li>
+    <li style="--i:0"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><h3>Explorá</h3><p>Buscá por nombre o entrá por categoría y subcategoría.</p></li>
+    <li style="--i:1"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M7 12h2M15 12h2M16 11v2"/></svg></span><h3>Elegí la cantidad</h3><p>Con − y + en cada producto. Sin compra mínima.</p></li>
+    <li style="--i:2"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><path d="M13 9v4M11 11h4"/></svg></span><h3>Sumalo al pedido</h3><p>Podés cambiar cantidades o quitar productos antes de seguir.</p></li>
+    <li style="--i:3"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><h3>Revisá el total</h3><p>Es estimado: el envío y la disponibilidad te los confirma Rocío.</p></li>
+    <li style="--i:4"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><h3>Retiro o envío</h3><p>Completá nombre, WhatsApp y cómo lo recibís. No hace falta crear cuenta.</p></li>
+    <li style="--i:5"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 10.5c.5 2 2 3.5 4.5 4.5"/></svg></span><h3>Mandalo por WhatsApp</h3><p>Se abre el chat con Rocío con tu pedido armado y su número.</p></li>
+    <li style="--i:6"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Confirmás, transferís y sale</h3><p>Rocío confirma y te pasa los datos. Con la transferencia, sale tu pedido. Después te pedimos una reseña.</p></li>
   </ol>
 </section>
 
 <section id="envios" class="reveal">
   <div class="sh">
     <div><span class="eyebrow">Envíos y retiro</span><h2>Te lo llevamos, o lo pasás a buscar.</h2></div>
-    <p class="lead">El costo del envío te lo confirma Rocío junto con la disponibilidad.</p>
+    <p class="lead">Envíos en Salta Capital y Córdoba Capital en menos de 24 hs (varía según la demanda). El costo te lo confirma Rocío junto con la disponibilidad.</p>
   </div>
   <div class="ship">
     <article>
@@ -511,15 +698,19 @@
       <p>Envío por Uber Moto, en el día. El costo depende de la distancia.</p>
     </article>
     <article>
-      <div class="logos"><span class="logo-chip"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="26"></span><span class="tagm">u otra empresa</span></div>
+      <div class="logos"><span class="logo-chip"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="26"></span><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></div>
       <h3>Resto del país</h3>
-      <p>Por Andreani o la empresa de transporte que prefieras. El envío se paga por adelantado.</p>
+      <p>Por Andreani, Encomiendas Alta Córdoba o la empresa que prefieras. El envío se paga por adelantado.</p>
     </article>
     <article>
       <div class="logos"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="tagm">Sin costo</span></div>
       <h3>Retiro</h3>
-      <p>Coordinás con Rocío el día y el punto de retiro en Salta Capital.</p>
+      <p>Coordinás con Rocío el día y el punto de retiro en Salta Capital (Centro) o Córdoba Capital (Barrio Alberdi).</p>
     </article>
+  </div>
+  <div class="maps">
+    <figure class="map"><iframe loading="lazy" title="Mapa: Barrio Centro, Salta Capital" src="https://maps.google.com/maps?q=Centro,+Salta,+Argentina&amp;z=14&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><div><span><b>Salta Capital</b><small>Barrio Centro</small></span><a href="https://maps.google.com/?q=Centro,+Salta,+Argentina" target="_blank" rel="noopener">Abrir en Maps ↗</a></div></figure>
+    <figure class="map"><iframe loading="lazy" title="Mapa: Barrio Alberdi, Córdoba Capital" src="https://maps.google.com/maps?q=Barrio+Alberdi,+C%C3%B3rdoba,+Argentina&amp;z=14&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><div><span><b>Córdoba Capital</b><small>Barrio Alberdi</small></span><a href="https://maps.google.com/?q=Barrio+Alberdi,+C%C3%B3rdoba,+Argentina" target="_blank" rel="noopener">Abrir en Maps ↗</a></div></figure>
   </div>
 </section>
 
@@ -545,22 +736,22 @@
   <div>
     <details><summary>¿Hay compra mínima?</summary><p>No. Podés pedir desde un solo producto.</p></details>
     <details><summary>¿Cómo pago?</summary><p>Por transferencia. Cuando Rocío confirma la disponibilidad y tus datos, te pasa los datos para transferir.</p></details>
-    <details><summary>¿Cuándo sale mi pedido?</summary><p>Apenas se confirma la transferencia. En Salta y Córdoba capital, por Uber Moto en el día.</p></details>
-    <details><summary>¿Envían a otras provincias?</summary><p>Sí, por Andreani o la empresa que elijas. El envío se paga por adelantado.</p></details>
-    <details><summary>¿Puedo retirar?</summary><p>Sí, sin costo. Coordinás con Rocío el día y el punto de retiro en Salta Capital.</p></details>
+    <details><summary>¿Cuándo sale mi pedido?</summary><p>Apenas se confirma la transferencia. En Salta Capital y Córdoba Capital llega en menos de 24 hs por Uber Moto (varía según la demanda).</p></details>
+    <details><summary>¿Envían a otras provincias?</summary><p>Sí, por Andreani, Encomiendas Alta Córdoba o la empresa que elijas. El envío se paga por adelantado.</p></details>
+    <details><summary>¿Puedo retirar?</summary><p>Sí, sin costo. Coordinás con Rocío el día y el punto de retiro en Salta Capital (Barrio Centro) o Córdoba Capital (Barrio Alberdi).</p></details>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="fcols">
-    <div><p style="max-width:300px">Salta Capital. Envíos a Córdoba Capital por Uber Moto y a todo el país por Andreani.</p></div>
+    <div><p style="max-width:300px">Salta Capital (Centro) y Córdoba Capital (Barrio Alberdi). Envíos por Uber Moto en menos de 24 hs y a todo el país por Andreani o Encomiendas Alta Córdoba.</p></div>
     <div><h4>Comprar</h4><ul><li><a href="#catalogo">Productos</a></li><li><a href="#rubros">Rubros</a></li><li><a href="#revender">Por cantidad</a></li></ul></div>
     <div><h4>Ayuda</h4><ul><li><a href="#como">Cómo comprar</a></li><li><a href="#envios">Envíos</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li><a href="https://wa.me/5493875495732" target="_blank" rel="noopener">WhatsApp Rocío · 387 549-5732</a></li><li><a href="mailto:mayoristaestilo@gmail.com">mayoristaestilo@gmail.com</a></li><li><a href="https://www.facebook.com/estilo.mayorista.2025/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
   </div>
   <span class="giant chrome">estilo mayorista</span>
-  <div class="credit"><span>© 2026 Estilo Mayorista · Productos y precios de ejemplo de un boceto.</span><span>Boceto por Aldana Correa · aldicorrea.com · <a href="marca.html">Manual de marca</a></span></div>
+  <div class="credit"><span>© 2026 Estilo Mayorista · <button id="privOpen">Política de privacidad</button></span><a class="mk" href="https://auralixstudio.com" target="_blank" rel="noopener">Creada por <svg class="aurx" aria-label="Auralix Studio" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 806 290" role="img"><g transform="translate(65,62)"><g transform="translate(0,0)"><path d="M6,98 L44,14 L82,98" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /></g><g transform="translate(112,0)"><path d="M6,0 V58 Q6,94 41,94 Q76,94 76,58 V0" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /></g><g transform="translate(218,0)"><path d="M6,100 V6 H46 Q74,6 74,33 Q74,60 46,60 H6 M42,60 L76,100" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /></g><g transform="translate(322,0)"><path d="M6,98 L44,14 L82,98" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /></g><g transform="translate(434,0)"><path d="M6,0 V94 H62" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /></g><g transform="translate(522,0)"><path d="M6,0 V100" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /></g><g transform="translate(570,0)"><path d="M0,4 L39.584299215919174,50 L0,96" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="10" /><path d="M100,4 L60.415700784080826,50 L100,96" fill="none" stroke="#0A8FA3" stroke-width="12" stroke-miterlimit="10" /></g></g><g transform="translate(67,200) scale(.24)"><g transform="translate(0,0)"><path d="M72,6 H30 Q6,6 6,28 Q6,50 30,50 H50 Q74,50 74,72 Q74,94 50,94 H6" fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="10" /></g><g transform="translate(150,0)"><path d="M0,6 H76 M38,6 V100" fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="10" /></g><g transform="translate(296,0)"><path d="M6,0 V58 Q6,94 41,94 Q76,94 76,58 V0" fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="10" /></g><g transform="translate(448,0)"><path d="M6,6 V94 H34 Q78,94 78,50 Q78,6 34,6 Z" fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="10" /></g><g transform="translate(602,0)"><path d="M6,0 V100" fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="10" /></g><g transform="translate(684,0)"><path d="M50,6 A44,44 0 1 1 49.9,6 Z" fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="10" /></g></g></svg><span>auralixstudio.com</span></a></div>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -580,6 +771,48 @@
   </div>
   <footer><button class="btn glass" id="fClear">Limpiar</button><button class="btn" id="fApply">Ver productos</button></footer>
 </div></div>
+
+<div class="fmodal" id="pmodal" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle"><div class="fbox pbox">
+  <header><h3 id="pTitle">Política de privacidad</h3><button class="xbtn" id="pClose" aria-label="Cerrar">×</button></header>
+  <div class="body">
+    <p>En Estilo Mayorista cuidamos tus datos. Esta página explica qué datos pedimos y para qué.</p>
+    <h4>Qué datos pedimos</h4>
+    <p>Cuando hacés un pedido: tu nombre, tu WhatsApp y cómo lo recibís. Si es con envío, la dirección; si es a otra provincia, también localidad, código postal y DNI de quien recibe, porque lo pide la empresa de envíos.</p>
+    <h4>Para qué los usamos</h4>
+    <p>Solo para confirmar tu pedido, coordinar el pago y el envío, y pedirte una reseña al final. No los vendemos ni los usamos para publicidad.</p>
+    <h4>Con quién los compartimos</h4>
+    <p>Solo con la empresa que lleva tu pedido (Uber Moto, Andreani, Encomiendas Alta Córdoba u otra que elijas), y solo lo necesario para la entrega.</p>
+    <h4>Dónde se guardan</h4>
+    <p>Tu pedido queda guardado en nuestro sistema para poder seguirlo. Esta web además recuerda tus datos y tu carrito en tu navegador, para que no tengas que escribirlos de nuevo. Podés borrarlos limpiando los datos del sitio en tu navegador.</p>
+    <h4>Tus derechos</h4>
+    <p>Podés pedirnos ver, corregir o borrar tus datos cuando quieras, escribiendo a <a href="mailto:mayoristaestilo@gmail.com">mayoristaestilo@gmail.com</a> o por WhatsApp. Ley 25.326 de Protección de Datos Personales.</p>
+  </div>
+</div></div>
+
+<button class="botfab" id="botFab" aria-label="Abrir asistente de compra"><svg class="robot" viewBox="0 0 64 64" aria-hidden="true">
+  <defs><linearGradient id="rbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f0ff"/><stop offset=".6" stop-color="#cdbcff"/><stop offset="1" stop-color="#9d7cf5"/></linearGradient></defs>
+  <g class="rb-ant"><path d="M32 13V7" stroke="#7d55f0" stroke-width="2.4" stroke-linecap="round"/><circle class="rb-led" cx="32" cy="6" r="3.2" fill="#c3a8ff"/></g>
+  <g class="rb-arm"><path d="M53 36c4-2 6-6 6-10" stroke="#9d7cf5" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="59" cy="25" r="3" fill="#cdbcff"/></g>
+  <rect x="9" y="13" width="46" height="38" rx="15" fill="url(#rbH)"/>
+  <rect x="15" y="21" width="34" height="20" rx="10" fill="#17112a"/>
+  <g class="rb-eyes"><rect x="22" y="27" width="6" height="8" rx="3" fill="#c3a8ff"/><rect x="36" y="27" width="6" height="8" rx="3" fill="#c3a8ff"/></g>
+  <path d="M27 45q5 3 10 0" stroke="#7d55f0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <rect x="5" y="27" width="5" height="10" rx="2.5" fill="#9d7cf5"/>
+</svg><span class="hi" id="botHi">¡Hola! ¿Te ayudo? 👋</span></button>
+<div class="botp" id="botP" hidden role="dialog" aria-label="Asistente de compra">
+  <header><svg class="robot" viewBox="0 0 64 64" aria-hidden="true">
+  <defs><linearGradient id="rbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f0ff"/><stop offset=".6" stop-color="#cdbcff"/><stop offset="1" stop-color="#9d7cf5"/></linearGradient></defs>
+  <g class="rb-ant"><path d="M32 13V7" stroke="#7d55f0" stroke-width="2.4" stroke-linecap="round"/><circle class="rb-led" cx="32" cy="6" r="3.2" fill="#c3a8ff"/></g>
+  <g class="rb-arm"><path d="M53 36c4-2 6-6 6-10" stroke="#9d7cf5" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="59" cy="25" r="3" fill="#cdbcff"/></g>
+  <rect x="9" y="13" width="46" height="38" rx="15" fill="url(#rbH)"/>
+  <rect x="15" y="21" width="34" height="20" rx="10" fill="#17112a"/>
+  <g class="rb-eyes"><rect x="22" y="27" width="6" height="8" rx="3" fill="#c3a8ff"/><rect x="36" y="27" width="6" height="8" rx="3" fill="#c3a8ff"/></g>
+  <path d="M27 45q5 3 10 0" stroke="#7d55f0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <rect x="5" y="27" width="5" height="10" rx="2.5" fill="#9d7cf5"/>
+</svg><div><b>Lila</b><small>Asistente de compra · en línea</small></div><button class="xbtn" id="botX" aria-label="Cerrar">×</button></header>
+  <div class="bmsgs" id="bMsgs" aria-live="polite"></div>
+  <form class="bin" id="bIn"><input id="bTxt" autocomplete="off" placeholder="Escribí tu consulta…" aria-label="Tu consulta"><button aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-2.5-6.5z"/></svg></button></form>
+</div>
 
 <nav class="tabbar" aria-label="Accesos rápidos"><a href="#" id="tbHome" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a><button id="tbCat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Categorías</button><button id="tbFil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros</button><button id="tbBus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Buscar</button><button id="tbCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>Pedido<span class="badge num" id="count2" hidden>0</span></button></nav>
 
@@ -601,10 +834,13 @@
       <label>Tu WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 387 555 1234" required></label>
       <fieldset>
         <legend>¿Cómo lo recibís?</legend>
-        <label class="opt"><input type="radio" name="entrega" value="retiro" required><span><b>Retiro</b>Sin costo · Salta Capital</span></label>
-        <label class="opt"><input type="radio" name="entrega" value="uber"><span><b>Uber Moto</b>Salta Capital o Córdoba Capital</span></label>
-        <label class="opt"><input type="radio" name="entrega" value="pais"><span><b>Envío a otra localidad</b>Andreani u otra empresa · pago adelantado</span></label>
+        <label class="opt"><input type="radio" name="entrega" value="retiro" required><span><b>Retiro en el local</b>Sin costo · Salta Centro o Córdoba Alberdi</span><span class="lg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></span></label>
+        <label class="opt"><input type="radio" name="entrega" value="uber"><span><b>Uber Moto</b>Salta o Córdoba Capital · menos de 24 hs</span><span class="lg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uber_logo_2018.svg" alt="Uber" height="18"></span></label>
+        <label class="opt stack"><input type="radio" name="entrega" value="pais"><span><b>Envío a otra localidad</b>Pago adelantado</span><span class="lg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="18"><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></span></label>
       </fieldset>
+      <div class="cond" data-for="retiro" hidden>
+        <label>¿Dónde lo retirás?<select name="ciudad_ret"><option>Salta Capital – Barrio Centro</option><option>Córdoba Capital – Barrio Alberdi</option></select></label>
+      </div>
       <div class="cond" data-for="uber" hidden>
         <label>Ciudad<select name="ciudad"><option>Salta Capital</option><option>Córdoba Capital</option></select></label>
         <label>Dirección<input name="dir_uber" autocomplete="street-address" placeholder="Calle, número, piso/depto" data-name="dirección" data-req="uber"></label>
@@ -614,7 +850,7 @@
         <div class="two"><label>Provincia<input name="prov" data-name="provincia" data-req="pais"></label><label>Localidad<input name="loc" data-name="localidad" data-req="pais"></label></div>
         <div class="two"><label>Dirección<input name="dir_pais" autocomplete="street-address" data-name="dirección" data-req="pais"></label><label>Código postal<input name="cp" inputmode="numeric" autocomplete="postal-code" data-name="código postal" data-req="pais"></label></div>
         <label>DNI del que recibe<input name="dni" inputmode="numeric" data-name="DNI" data-req="pais"><small>Lo pide la empresa de envíos.</small></label>
-        <label>Empresa de envío<select name="empresa"><option>Andreani</option><option>Otra (la aclaro en notas)</option></select></label>
+        <label>Empresa de envío<select name="empresa"><option>Andreani</option><option>Encomiendas Alta Córdoba</option><option>Otra (la aclaro en notas)</option></select></label>
       </div>
       <label>Notas (opcional)<textarea name="notas" rows="2" placeholder="Colores, horario para recibir, etc."></textarea></label>
       <p class="ferr" id="ferr" hidden></p>
@@ -627,12 +863,22 @@
 
   <div class="step3" id="step3" hidden>
     <div class="done">
-      <div class="ok">✓</div>
-      <h3>¡Pedido enviado!</h3>
-      <p class="code">Tu número de pedido: <b class="num" id="pcode"></b></p>
-      <p>Rocío te va a responder por WhatsApp para confirmar la disponibilidad y tus datos, y te pasa los datos para transferir.</p>
-      <ol><li>Rocío confirma disponibilidad</li><li>Transferís</li><li>Sale tu pedido</li><li>Nos dejás tu reseña</li></ol>
-      <button class="btn glass" id="newOrder">Vaciar y empezar otro pedido</button>
+      <div class="hero2">
+        <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3>¡Pedido enviado!</h3>
+        <p class="code">Pedido <b class="num" id="pcode"></b><button class="copy" id="pcopy" type="button">Copiar</button></p>
+      </div>
+      <p class="msg">Rocío te responde por WhatsApp para confirmar la disponibilidad y tus datos. Guardá tu número de pedido por cualquier consulta.</p>
+      <ol>
+        <li><div>Rocío confirma la disponibilidad<small>Te escribe al WhatsApp que dejaste</small></div></li>
+        <li><div>Transferís<small>Te pasa los datos para transferir</small></div></li>
+        <li><div>Sale tu pedido<small>Con la transferencia confirmada</small></div></li>
+        <li><div>Nos dejás tu reseña<small>¡Nos ayuda muchísimo!</small></div></li>
+      </ol>
+      <div class="acts2">
+        <a class="btn wa" id="waAgain" href="#" target="_blank" rel="noopener">¿No se abrió WhatsApp? Abrir de nuevo</a>
+        <button class="btn glass" id="newOrder">Seguir comprando</button>
+      </div>
     </div>
   </div>
 </aside>
@@ -711,7 +957,7 @@ function tarjeta(p){
     <div class="cb">
       <h3>${esc(p.n)}</h3>
       <div class="price"><b class="num">${money(p.p)}</b></div>
-      ${p.ag ? '<p class="soldtxt">Sin stock por ahora. Consultale a Rocío si vuelve.</p>' : `<div class="add"><div class="step"><button data-d="-1" aria-label="Restar">−</button><input class="num" type="number" min="1" value="1" aria-label="Cantidad"><button data-d="1" aria-label="Sumar">+</button></div><button class="btn go" data-id="${p.id}">Agregar</button></div>`}
+      ${p.ag ? '<p class="soldtxt">Sin stock por ahora. Consultale a Rocío si vuelve.</p>' : `<div class="add"><div class="step"><button data-d="-1" aria-label="Restar">−</button><input class="num" type="number" min="1" value="1" aria-label="Cantidad"><button data-d="1" aria-label="Sumar">+</button></div><button class="btn go" data-id="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg><span>Agregar</span></button></div>`}
     </div></article>`;
 }
 
@@ -823,9 +1069,9 @@ function filtrosPintar(){
 function filtrosAbrir(){
   FD = {...F, cats:[...F.cats]};
   $('#fMin').value = F.min ?? ''; $('#fMax').value = F.max ?? ''; $('#fDisp').checked = F.disp;
-  filtrosPintar(); $('#fmodal').hidden = false; document.body.classList.add('lock');
+  filtrosPintar(); $('#fmodal').hidden = false; document.body.classList.add('noscroll');
 }
-function filtrosCerrar(){ $('#fmodal').hidden = true; document.body.classList.remove('lock'); }
+function filtrosCerrar(){ $('#fmodal').hidden = true; document.body.classList.remove('noscroll'); }
 $('#fOpen').onclick = filtrosAbrir;
 $('#fClose').onclick = filtrosCerrar;
 $('#fmodal').addEventListener('click', e => { if (e.target.id === 'fmodal') filtrosCerrar(); });
@@ -910,11 +1156,31 @@ document.addEventListener('click', e => {
   if (go){
     const q = Math.max(1, +go.parentNode.querySelector('input').value || 1);
     cart[go.dataset.id] = (cart[go.dataset.id] || 0) + q; save();
-    go.textContent = '✓ Agregado'; go.classList.add('ok');
-    setTimeout(() => { go.textContent = 'Agregar'; go.classList.remove('ok'); }, 1300);
-    const b = $('#count'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    const lbl = go.querySelector('span'); if (lbl){ lbl.textContent = '¡Agregado!'; } go.classList.add('ok');
+    setTimeout(() => { if (lbl) lbl.textContent = 'Agregar'; go.classList.remove('ok'); }, 1300);
+    agregado(go.closest('.card'));
   }
 });
+
+// Animación al agregar: la foto vuela al carrito y el carrito se sacude
+function carritoVisible(){ const t = $('#tbCart'); return (t && t.offsetParent && innerWidth <= 1100) ? t : $('#openCart'); }
+function agregado(card, imgEl){
+  const img = imgEl || card?.querySelector('.pic img, .pic .ph');
+  if (card){ card.classList.remove('added'); void card.offsetWidth; card.classList.add('added'); }
+  const dest = carritoVisible();
+  const bump = () => { [$('#count'), $('#count2')].forEach(b => { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }); dest.classList.remove('shake'); void dest.offsetWidth; dest.classList.add('shake'); };
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches){ bump(); return; }
+  const a = img.getBoundingClientRect(), b = dest.getBoundingClientRect();
+  const f = img.tagName === 'IMG' ? img.cloneNode() : document.createElement('div');
+  f.removeAttribute('loading'); f.className = 'flyer'; if (f.tagName !== 'IMG') f.style.background = '#c3a8ff';
+  Object.assign(f.style, {left:a.left + 'px', top:a.top + 'px', width:a.width + 'px', height:a.height + 'px'});
+  document.body.appendChild(f);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const dx = b.left + b.width/2 - (a.left + a.width/2), dy = b.top + b.height/2 - (a.top + a.height/2);
+    f.style.transform = `translate(${dx}px,${dy}px) scale(${Math.max(.08, 30 / a.width)})`; f.style.opacity = '.35';
+  }));
+  setTimeout(() => { f.remove(); bump(); }, 760);
+}
 let qT; $('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { render(); if ($('#q').value.trim()) $('#catalogo').scrollIntoView({block:'start'}); }, 200); });
 $('#more').addEventListener('click', () => { shown += per; render(false); });
 
@@ -929,7 +1195,7 @@ function drawCart(){
   const list = items();
   const n = list.reduce((a,x) => a + x.q, 0);
   $('#count').hidden = $('#count2').hidden = !n; $('#count').textContent = $('#count2').textContent = n;
-  $('#lines').innerHTML = list.length ? list.map(({p,q}) => `<div class="line"><img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)"><div><b>${esc(p.n)}</b><small class="num">${money(p.p)} c/u</small><div class="qty"><button data-q="-1" data-id="${p.id}" aria-label="Restar">−</button><span class="num">${q}</span><button data-q="1" data-id="${p.id}" aria-label="Sumar">+</button></div></div><div class="r"><span class="num">${money(p.p*q)}</span><button class="rm" data-rm="${p.id}">Quitar</button></div></div>`).join('')
+  $('#lines').innerHTML = list.length ? list.map(({p,q}) => `<div class="line"><img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)"><div><b>${esc(p.n)}</b><small class="num">${money(p.p)} c/u</small><div class="qty"><button data-q="-1" data-id="${p.id}" aria-label="Restar">−</button><span class="num">${q}</span><button data-q="1" data-id="${p.id}" aria-label="Sumar">+</button></div></div><div class="r"><span class="num">${money(p.p*q)}</span><button class="rm" data-rm="${p.id}" aria-label="Quitar ${esc(p.n)}" title="Quitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></button></div></div>`).join('')
     : '<p class="dempty">Tu pedido está vacío.<br>Sumá productos desde la tienda.</p>';
   $('#tot').textContent = $('#tot2').textContent = money(total());
   $('#toForm').disabled = !list.length;
@@ -944,9 +1210,9 @@ function showStep(n){
   $('#back').hidden = n !== 2;
   $('#dTitle').textContent = n === 1 ? 'Tu pedido' : n === 2 ? 'Retiro o envío' : 'Listo';
 }
-$('#openCart').onclick = () => { showStep(1); document.body.classList.add('open','lock'); };
-$('#closeCart').onclick = $('#scrim').onclick = () => document.body.classList.remove('open','lock');
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('open','lock'); });
+$('#openCart').onclick = () => { showStep(1); document.body.classList.add('open','noscroll'); };
+$('#closeCart').onclick = $('#scrim').onclick = () => document.body.classList.remove('open','noscroll');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('open','noscroll'); });
 $('#toForm').onclick = () => showStep(2);
 $('#back').onclick = () => showStep(1);
 
@@ -972,14 +1238,14 @@ form.addEventListener('submit', e => {
   localStorage.setItem('em-cliente', JSON.stringify(f));
   const lines = items().map(({p,q}) => `• ${q} x ${p.n} (${money(p.p)} c/u)`);
   let entrega = '';
-  if (f.entrega === 'retiro') entrega = 'Retiro en Salta Capital';
+  if (f.entrega === 'retiro') entrega = 'Retiro en ' + (f.ciudad_ret || 'Salta Capital');
   if (f.entrega === 'uber') entrega = `Envío por Uber Moto, ${f.ciudad}\nDirección: ${f.dir_uber}${f.ref ? '\nReferencias: ' + f.ref : ''}`;
   if (f.entrega === 'pais') entrega = `Envío por ${f.empresa} (pago adelantado)\n${f.dir_pais}, ${f.loc}, ${f.prov} (CP ${f.cp})\nDNI: ${f.dni}`;
   // Código del pedido: sale en el WhatsApp y queda guardado en el panel de Rocío
   const AZ = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const codigo = 'EM-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), n => AZ[n % AZ.length]).join('');
   const pedido = {codigo, cliente:f.nombre, whatsapp:f.tel, entrega:f.entrega, notas:f.notas || null,
-    ciudad: f.entrega === 'uber' ? f.ciudad : null,
+    ciudad: f.entrega === 'uber' ? f.ciudad : f.entrega === 'retiro' ? f.ciudad_ret : null,
     direccion: f.entrega === 'uber' ? f.dir_uber : f.entrega === 'pais' ? f.dir_pais : null,
     referencias: f.entrega === 'uber' ? f.ref : null,
     provincia: f.entrega === 'pais' ? f.prov : null, localidad: f.entrega === 'pais' ? f.loc : null,
@@ -989,11 +1255,14 @@ form.addEventListener('submit', e => {
   fetch(`${SB}/rest/v1/rpc/crear_pedido`, {method:'POST', keepalive:true,
     headers:{apikey:KEY, Authorization:`Bearer ${KEY}`, 'Content-Type':'application/json'}, body:JSON.stringify({p:pedido})}).catch(() => {});
   const msg = `¡Hola Rocío! Quiero hacer este pedido en Estilo Mayorista (pedido ${codigo}):\n\n${lines.join('\n')}\n\nTotal productos: ${money(total())}\n\nNombre: ${f.nombre}\nWhatsApp: ${f.tel}\nEntrega: ${entrega}${f.notas ? '\nNotas: ' + f.notas : ''}\n\n¿Me confirmás la disponibilidad? ¡Gracias!`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank', 'noopener');
+  $('#waAgain').href = waUrl;
   $('#pcode').textContent = codigo;
   showStep(3);
 });
-$('#newOrder').onclick = () => { cart = {}; save(); showStep(1); document.body.classList.remove('open','lock'); };
+$('#newOrder').onclick = () => { cart = {}; save(); showStep(1); document.body.classList.remove('open','noscroll'); };
+$('#pcopy').onclick = () => { navigator.clipboard?.writeText($('#pcode').textContent).then(() => { $('#pcopy').textContent = '¡Copiado!'; setTimeout(() => $('#pcopy').textContent = 'Copiar', 1500); }); };
 $('#waResell').onclick = e => { e.preventDefault(); window.open(`https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Rocío! Tengo un negocio y quiero la lista de precios por cantidad. Mi rubro es: ')}`, '_blank', 'noopener'); };
 
 // Modo claro / oscuro
@@ -1014,7 +1283,102 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion
   }, {passive:true});
 }
 
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+
+// Política de privacidad
+$('#privOpen').onclick = () => { $('#pmodal').hidden = false; };
+$('#pClose').onclick = () => { $('#pmodal').hidden = true; };
+$('#pmodal').addEventListener('click', e => { if (e.target.id === 'pmodal') $('#pmodal').hidden = true; });
+
+// Cómo comprar: los pasos entran de a uno
+const ioPasos = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.querySelectorAll('li').forEach(li => li.classList.add('vis')); ioPasos.unobserve(e.target); } }), {threshold:0, rootMargin:'0px 0px -12% 0px'});
+ioPasos.observe($('#como ol'));
+
+// ===== Asistente de compra (Lila) =====
+const BI = {
+  buscar:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  como:'<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/>',
+  envios:'<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  horarios:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pedido:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  pago:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+  reclamo:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  rocio:'<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/>',
+  web:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'
+};
+const bico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[k]}</svg>`;
+const BOPTS = [['buscar','Buscar un producto'],['como','Cómo comprar'],['envios','Envíos y retiro'],['horarios','Horarios de retiro'],['pedido','Estado de mi pedido'],['pago','Cómo pago'],['reclamo','Reclamo o cambio'],['rocio','Hablar con Rocío']];
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+let botEspera = null, botIniciado = false;
+function bAdd(html, cls = 'bm bot'){ const d = document.createElement('div'); d.className = cls; d.innerHTML = html; $('#bMsgs').appendChild(d); $('#bMsgs').scrollTop = 1e6; return d; }
+function bDice(html, extra){
+  const t = bAdd('<i></i><i></i><i></i>', 'bm bot typing');
+  setTimeout(() => { t.remove(); bAdd(html); if (extra) extra(); $('#bMsgs').scrollTop = 1e6; }, 520);
+}
+function bOpciones(){ bAdd(BOPTS.map(([k,t]) => `<button data-b="${k}">${bico(k)}${t}</button>`).join(''), 'bopts'); }
+function bHorarios(){
+  const dias = [1,2,3,4,5,6,0].map(d => { const f = franjas(d); return `<b>${DIAS[d][0].toUpperCase() + DIAS[d].slice(1)}:</b> ${f.length ? f.map(([a,b]) => hhmm(a) + ' a ' + hhmm(b)).join(' y ') : 'cerrado'}`; });
+  return dias.join('<br>');
+}
+function bProductos(q){
+  const w = fold(q).split(/\s+/).filter(x => x.length > 1 && !['de','la','el','los','las','para','con','un','una','quiero','busco','tenes','tienen','hay','precio'].includes(x));
+  if (!w.length) return false;
+  const r = P.filter(p => !p.ag && w.every(x => p.k.includes(x) || fold(rub(p.r).n).includes(x) || fold(sub(p.s)?.n || '').includes(x))).sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics));
+  if (!r.length) return false;
+  bDice(`Encontré <b>${r.length.toLocaleString('es-AR')}</b> ${r.length === 1 ? 'producto' : 'productos'}. Estos son los más pedidos:`, () => {
+    bAdd(r.slice(0,4).map(p => `<div class="bprod">${p.foto ? `<img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)">` : PH}<div><b>${esc(p.n)}</b><small class="num">${money(p.p)}</small></div><button data-badd="${p.id}">Agregar</button></div>`).join('') + (r.length > 4 ? `<button class="bmore" data-bver="${esc(q)}">Ver los ${r.length.toLocaleString('es-AR')} en la tienda →</button>` : ''), 'bprods');
+  });
+  return true;
+}
+function bAccion(k){
+  botEspera = null;
+  if (k === 'buscar'){ botEspera = 'buscar'; bDice('¡Dale! ¿Qué estás buscando? Escribilo abajo, por ejemplo <i>muñeca</i>, <i>termo</i> o <i>pistola de agua</i>.', () => $('#bTxt').focus()); }
+  if (k === 'como') bDice('Es muy simple:<br>1. Sumás productos al pedido (sin compra mínima).<br>2. Completás tus datos y cómo lo recibís.<br>3. Se abre WhatsApp con tu pedido armado para Rocío.<br>4. Rocío confirma la disponibilidad y te pasa los datos para transferir.<br>5. Con la transferencia, sale tu pedido. <a href="#como" data-bclose>Ver los pasos</a>');
+  if (k === 'envios') bDice('🛵 <b>Uber Moto</b> en Salta Capital (Centro) y Córdoba Capital (Barrio Alberdi): en menos de 24 hs, varía según la demanda.<br>📦 <b>Resto del país</b>: Andreani, Encomiendas Alta Córdoba u otra empresa, con pago adelantado.<br>📍 <b>Retiro</b> sin costo en Salta Centro o Córdoba Alberdi.<br>El costo del envío te lo confirma Rocío.');
+  if (k === 'horarios') bDice('Horarios de retiro:<br>' + bHorarios() + '<br>Podés hacer tu pedido online las 24 horas.');
+  if (k === 'pedido'){ botEspera = 'pedido'; bDice('Pasame tu número de pedido (empieza con <b>EM-</b>, por ejemplo EM-7K3Q) y te conecto con Rocío para ver cómo va.', () => $('#bTxt').focus()); }
+  if (k === 'pago') bDice('Se paga por <b>transferencia</b>. Primero Rocío te confirma la disponibilidad y tus datos, y después te pasa los datos para transferir. Nunca te pedimos pagar antes de confirmar.');
+  if (k === 'reclamo') bDice(`Lamento que haya pasado algo 😕 Contale a Rocío qué pasó y tu número de pedido, y lo resolvemos.<br><a href="${waLink('¡Hola Rocío! Quiero hacer un reclamo o un cambio. Mi número de pedido es: ')}" target="_blank" rel="noopener">Escribirle a Rocío por WhatsApp →</a>`);
+  if (k === 'rocio') bDice(`Rocío te responde por WhatsApp 🙌<br><a href="${waLink('¡Hola Rocío! Tengo una consulta: ')}" target="_blank" rel="noopener">Abrir chat con Rocío →</a>`);
+  if (k === 'web') bDice('Si algo de la web no anda, escribinos a <a href="mailto:mayoristaestilo@gmail.com">mayoristaestilo@gmail.com</a> contándonos qué pasó y desde qué celular. ¡Gracias!');
+  setTimeout(() => { if (!botEspera) setTimeout(bOpciones, 600); }, 0);
+}
+function bResponder(t){
+  const f = fold(t), cod = t.toUpperCase().match(/EM-?\s*([A-Z0-9]{4})/);
+  if (cod){ const c = 'EM-' + cod[1]; botEspera = null; bDice(`Perfecto, pedido <b>${c}</b>. Rocío tiene el estado al día:<br><a href="${waLink('¡Hola Rocío! Quiero saber cómo va mi pedido ' + c + '.')}" target="_blank" rel="noopener">Consultar a Rocío por WhatsApp →</a>`, () => setTimeout(bOpciones, 600)); return; }
+  if (botEspera === 'pedido'){ bDice('Mmm, no encontré un número de pedido. Tiene que ser como <b>EM-7K3Q</b>. Si no lo tenés, Rocío te lo busca por tu nombre:<br><a href="' + waLink('¡Hola Rocío! Quiero saber cómo va mi pedido. Mi nombre es: ') + '" target="_blank" rel="noopener">Escribirle a Rocío →</a>'); return; }
+  if (botEspera !== 'buscar'){
+    if (/envi|envio|uber|moto|andreani|encomienda|llega|demora|cuanto tarda/.test(f)) return bAccion('envios');
+    if (/horario|abre|abierto|cierra|retir/.test(f)) return bAccion('horarios');
+    if (/pago|pagar|transfer|tarjeta|efectivo|mercado ?pago/.test(f)) return bAccion('pago');
+    if (/minim/.test(f)) return bDice('No hay compra mínima: podés pedir desde un solo producto 😊');
+    if (/como compr|como pido|como hago/.test(f)) return bAccion('como');
+    if (/reclamo|devol|cambio|roto|fall/.test(f)) return bAccion('reclamo');
+    if (/rocio|asesor|persona|humano|hablar/.test(f)) return bAccion('rocio');
+    if (/hola|buen(as|os)|gracias/.test(f) && f.length < 25) return bDice(/gracias/.test(f) ? '¡De nada! Cualquier cosa, acá estoy 💜' : '¡Hola! ¿Qué estás buscando hoy?');
+  }
+  if (!bProductos(t)) bDice(`No encontré productos con “${esc(t)}”. Probá con otra palabra, o preguntale a Rocío si lo puede conseguir:<br><a href="${waLink('¡Hola Rocío! ¿Tienen ' + t + '?')}" target="_blank" rel="noopener">Preguntarle a Rocío →</a>`);
+}
+function botAbrir(){
+  $('#botP').hidden = false; $('#botHi').hidden = true;
+  if (!botIniciado){ botIniciado = true; bDice('¡Hola! Soy <b>Lila</b> 👋, la asistente de compra de Estilo Mayorista. Te ayudo a encontrar productos, contarte cómo comprar o conectarte con Rocío.', () => setTimeout(bOpciones, 350)); }
+  if (innerWidth > 1100) setTimeout(() => $('#bTxt').focus(), 300);
+}
+function botCerrar(){ $('#botP').hidden = true; }
+$('#botFab').onclick = () => $('#botP').hidden ? botAbrir() : botCerrar();
+$('#botX').onclick = botCerrar;
+$('#bIn').addEventListener('submit', e => { e.preventDefault(); const t = $('#bTxt').value.trim(); if (!t) return; $('#bTxt').value = ''; bAdd(esc(t), 'bm me'); bResponder(t); });
+$('#bMsgs').addEventListener('click', e => {
+  const o = e.target.closest('[data-b]'); if (o){ bAdd(esc(o.textContent), 'bm me'); o.closest('.bopts').remove(); bAccion(o.dataset.b); return; }
+  const a = e.target.closest('[data-badd]');
+  if (a){ const id = a.dataset.badd; cart[id] = (cart[id] || 0) + 1; save(); a.textContent = '¡Listo!'; a.classList.add('ok'); agregado(null, a.closest('.bprod').querySelector('img, .ph')); setTimeout(() => { a.textContent = 'Agregar'; a.classList.remove('ok'); }, 1300); return; }
+  const v = e.target.closest('[data-bver]'); if (v){ $('#q').value = v.dataset.bver; F.cats = []; F.sub = null; render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); return; }
+  if (e.target.closest('[data-bclose]')) botCerrar();
+});
+setTimeout(() => { if ($('#botP').hidden) $('#botHi').hidden = true; }, 9000);
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ botCerrar(); $('#pmodal').hidden = true; } });
+
+// threshold 0: secciones muy altas (catálogo con muchos productos en celular) nunca llegan al 10% visible
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:0, rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 drawCart();

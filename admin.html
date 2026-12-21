@@ -299,7 +299,7 @@ function pintarPedidos(){
 $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ filtro = b.dataset.f; pintarPedidos(); } });
 
 function entregaTxt(p){
-  if (p.entrega === 'retiro') return `<b>Retira</b> en ${esc(AJ.retiro || 'Salta Capital')}`;
+  if (p.entrega === 'retiro') return `<b>Retira</b> en ${esc(p.ciudad || AJ.retiro || 'Salta Capital')}`;
   if (p.entrega === 'uber') return `<b>Uber Moto · ${esc(p.ciudad || '')}</b><br>${esc(p.direccion || '')}${p.referencias ? '<br>' + esc(p.referencias) : ''}`;
   return `<b>${esc(p.empresa_envio || 'Envío')} · pago adelantado</b><br>${esc(p.direccion || '')}, ${esc(p.localidad || '')}, ${esc(p.provincia || '')} (CP ${esc(p.cp || '')})<br>DNI ${esc(p.dni || '')}`;
 }
@@ -346,7 +346,7 @@ function datosPago(){
   return l.join('\n');
 }
 function textoEntrega(p){
-  if (p.entrega === 'retiro') return `Lo retirás en ${AJ.retiro || 'Salta Capital'}.`;
+  if (p.entrega === 'retiro') return `Lo retirás en ${p.ciudad || AJ.retiro || 'Salta Capital'}.`;
   if (p.entrega === 'uber') return `Te lo mandamos por Uber Moto a ${p.direccion} (${p.ciudad}).`;
   return `Te lo mandamos por ${p.empresa_envio || 'Andreani'} a ${p.direccion}, ${p.localidad}, ${p.provincia} (CP ${p.cp}).`;
 }
