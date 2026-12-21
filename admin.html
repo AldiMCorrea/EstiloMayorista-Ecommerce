@@ -215,6 +215,14 @@
     </div>
 
     <div id="tAjustes" hidden>
+      <form class="card aj" id="fPass" style="margin-bottom:16px">
+        <span class="eyebrow">Tu contraseña</span>
+        <p class="hint" id="pWho" style="margin-top:8px"></p>
+        <label for="p1">Nueva contraseña</label><input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="p2">Repetila</label><input id="p2" type="password" autocomplete="new-password" minlength="8" required>
+        <p class="hint">Mínimo 8 caracteres. Desde ahora vas a poder entrar con tu mail y esta contraseña, sin esperar el link.</p>
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit">Guardar contraseña</button><span class="msg" id="pMsg"></span></div>
+      </form>
       <form class="card aj" id="fAj">
         <span class="eyebrow">Se usan en los mensajes de WhatsApp</span>
         <label for="a_alias">Alias</label><input id="a_alias" name="alias">
@@ -301,6 +309,7 @@ $('#tabs').addEventListener('click', e => {
   $('#tAjustes').hidden = b.dataset.v !== 'ajustes';
   $('#tVisitas').hidden = b.dataset.v !== 'visitas';
   if (b.dataset.v === 'visitas') cargarVisitas();
+  if (b.dataset.v === 'ajustes') quienSoy();
   if (b.dataset.v === 'productos' && !PROD.length) cargarProductos();
 });
 
@@ -345,6 +354,21 @@ $('#vRango').addEventListener('click', e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   vDias = +b.dataset.d; document.querySelectorAll('#vRango .chip').forEach(x => x.classList.toggle('on', x === b)); cargarVisitas();
 });
+
+// ===== Contraseña =====
+$('#fPass').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = $('#p1').value, b = $('#p2').value, m = $('#pMsg');
+  m.className = 'msg err';
+  if (a.length < 8){ m.textContent = 'Tiene que tener al menos 8 caracteres.'; return; }
+  if (a !== b){ m.textContent = 'Las dos contraseñas no coinciden.'; return; }
+  m.className = 'msg'; m.textContent = 'Guardando…';
+  const { error } = await db.auth.updateUser({ password: a });
+  if (error){ m.className = 'msg err'; m.textContent = /same|different/i.test(error.message) ? 'Es igual a la anterior: elegí otra.' : 'No se pudo guardar (' + error.message + ').'; return; }
+  $('#p1').value = $('#p2').value = '';
+  m.className = 'msg'; m.textContent = '¡Listo! Ya podés entrar con tu mail y contraseña.';
+});
+async function quienSoy(){ const { data } = await db.auth.getUser(); $('#pWho').textContent = data?.user?.email ? 'Para ' + data.user.email : ''; }
 
 // ===== Ajustes =====
 async function cargarAjustes(){
