@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob: https://jmoedglbklovlvefnjph.supabase.co; connect-src 'self' https://jmoedglbklovlvefnjph.supabase.co https://get.geojs.io; frame-src https://maps.google.com https://www.google.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>Estilo Mayorista · Juguetes, bazar y más a precio de mayorista | Salta y Córdoba</title>
 <meta name="description" content="Más de 2.000 productos a precio de mayorista, sin compra mínima: juguetería, bazar, librería, belleza, hogar y tecnología. Retiro en Salta y Córdoba, Uber Moto en menos de 24 hs y envíos a todo el país.">
@@ -644,8 +646,8 @@
     <div class="acts"><a class="btn" href="#catalogo">Ver productos</a><a class="btn glass" href="#envios">Cómo son los envíos</a></div>
     <div class="facts">
       <div><b class="num">+2.000</b><span>productos</span></div>
-      <div><div class="lgs"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uber_logo_2018.svg" alt="Uber" height="20"></div><span>Moto en Salta y Córdoba capital</span></div>
-      <div><div class="lgs"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="20"><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></div><span>A todo el país</span></div>
+      <div><div class="lgs"><img src="img/logo-uber.svg" alt="Uber" height="20"></div><span>Moto en Salta y Córdoba capital</span></div>
+      <div><div class="lgs"><img src="img/logo-andreani.jpg" alt="Andreani" height="20"><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></div><span>A todo el país</span></div>
     </div>
   </div>
   <div class="scene" id="scene" aria-hidden="true">
@@ -721,12 +723,12 @@
   </div>
   <div class="ship">
     <article>
-      <div class="logos"><span class="logo-chip"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uber_logo_2018.svg" alt="Uber" height="22"></span><span class="tagm">Moto</span></div>
+      <div class="logos"><span class="logo-chip"><img src="img/logo-uber.svg" alt="Uber" height="22"></span><span class="tagm">Moto</span></div>
       <h3>Salta Capital y Córdoba Capital</h3>
       <p>Envío por Uber Moto, en el día. El costo depende de la distancia.</p>
     </article>
     <article>
-      <div class="logos"><span class="logo-chip"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="26"></span><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></div>
+      <div class="logos"><span class="logo-chip"><img src="img/logo-andreani.jpg" alt="Andreani" height="26"></span><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></div>
       <h3>Resto del país</h3>
       <p>Por Andreani, Encomiendas Alta Córdoba o la empresa que prefieras. El envío se paga por adelantado.</p>
     </article>
@@ -865,8 +867,8 @@
       <fieldset>
         <legend>¿Cómo lo recibís?</legend>
         <label class="opt"><input type="radio" name="entrega" value="retiro" required><span><b>Retiro en el local</b>Sin costo · Salta Centro o Córdoba Alberdi</span><span class="lg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></span></label>
-        <label class="opt"><input type="radio" name="entrega" value="uber"><span><b>Uber Moto</b>Salta o Córdoba Capital · menos de 24 hs</span><span class="lg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Uber_logo_2018.svg" alt="Uber" height="18"></span></label>
-        <label class="opt stack"><input type="radio" name="entrega" value="pais"><span><b>Envío a otra localidad</b>Pago adelantado</span><span class="lg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_de_Andreani.jpg?width=300" alt="Andreani" height="18"><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></span></label>
+        <label class="opt"><input type="radio" name="entrega" value="uber"><span><b>Uber Moto</b>Salta o Córdoba Capital · menos de 24 hs</span><span class="lg"><img src="img/logo-uber.svg" alt="Uber" height="18"></span></label>
+        <label class="opt stack"><input type="radio" name="entrega" value="pais"><span><b>Envío a otra localidad</b>Pago adelantado</span><span class="lg"><img src="img/logo-andreani.jpg" alt="Andreani" height="18"><span class="enc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Encomiendas<b>Alta Córdoba</b></span></span></span></label>
       </fieldset>
       <div class="cond" data-for="retiro" hidden>
         <label>¿Dónde lo retirás?<select name="ciudad_ret"><option>Salta Capital – Barrio Centro</option><option>Córdoba Capital – Barrio Alberdi</option></select></label>

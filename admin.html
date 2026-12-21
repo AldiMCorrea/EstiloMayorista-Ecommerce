@@ -5,6 +5,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://jmoedglbklovlvefnjph.supabase.co; connect-src 'self' https://jmoedglbklovlvefnjph.supabase.co wss://jmoedglbklovlvefnjph.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Panel · Estilo Mayorista</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 42 14 24 24 6 14Z' fill='%23f5f4f2'/%3E%3Cpath d='M6 14 24 24V44L6 34Z' fill='%236f6d75'/%3E%3Cpath d='M42 14 24 24V44L42 34Z' fill='%23a9a7ae'/%3E%3Cpath d='M13.2 10 16.8 8 34.8 18 31.2 20Z' fill='%23c3a8ff'/%3E%3Cpath d='M31.2 20 34.8 18V38L31.2 40Z' fill='%239a7fe0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>var t='light';try{t=localStorage.getItem('em-theme')||'light'}catch(e){}document.documentElement.dataset.theme=t</script>
 <link rel="stylesheet" href="marca.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="vendor/supabase-2.120.1.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"></script>
 <style>
   [hidden]{display:none!important}
   body{min-height:100vh}
@@ -158,6 +160,21 @@
     </form>
   </section>
 
+  <section id="vMfa" class="login card" hidden>
+    <span class="eyebrow">Seguridad del panel</span>
+    <h1 id="mTit">Código de seguridad</h1>
+    <p id="mTxt"></p>
+    <div id="mQr" hidden style="margin:14px 0;text-align:center">
+      <img id="mQrImg" alt="Código QR para la app autenticadora" width="200" height="200" style="background:#fff;border-radius:14px;padding:10px">
+      <p class="hint" style="margin-top:8px">¿No podés escanear? Cargá esta clave a mano:<br><code id="mSecret" style="user-select:all;word-break:break-all"></code></p>
+    </div>
+    <form id="fMfa">
+      <label for="mCode">Código de 6 dígitos</label>
+      <input id="mCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+      <div class="row" style="margin-top:18px"><button class="btn" type="submit">Verificar</button></div>
+      <p class="msg" id="mMsg"></p>
+    </form>
+  </section>
   <section id="vNo" class="login card" hidden>
     <h1>Sin acceso</h1>
     <p>Este mail no está habilitado para el panel. Pedile a Aldi que lo agregue.</p>
@@ -215,6 +232,11 @@
     </div>
 
     <div id="tAjustes" hidden>
+      <div class="card aj" style="margin-bottom:16px">
+        <span class="eyebrow">Copia de seguridad</span>
+        <p class="hint" style="margin-top:8px">Descarga productos, pedidos, ajustes y categorías en un archivo. Hacela una vez por semana y guardala en tu compu o en Drive.</p>
+        <div class="row" style="margin-top:14px"><button class="btn glass" type="button" id="bBackup">Descargar copia</button><span class="msg" id="bkMsg"></span></div>
+      </div>
       <form class="card aj" id="fPass" style="margin-bottom:16px">
         <span class="eyebrow">Tu contraseña</span>
         <p class="hint" id="pWho" style="margin-top:8px"></p>
@@ -270,11 +292,15 @@ const ESTN = {nuevo:'Nuevo', confirmado:'Confirmado', esperando_pago:'Esperando 
 let AJ = {}, PED = [], filtro = 'nuevo';
 
 // ===== Sesión =====
-function vista(v){ ['vLogin','vNo','vApp'].forEach(id => $('#'+id).hidden = id !== v); $('#salir').hidden = v === 'vLogin'; }
+function vista(v){ ['vLogin','vMfa','vNo','vApp'].forEach(id => $('#'+id).hidden = id !== v); $('#salir').hidden = v === 'vLogin'; }
 async function arrancar(){
   const { data:{ session } } = await db.auth.getSession();
   if (!session){ vista('vLogin'); return; }
   $('#who').textContent = session.user.email;
+  const { data: lista } = await db.rpc('en_lista_admin');
+  if (!lista){ vista('vNo'); return; }
+  const { data: nivel } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (nivel?.currentLevel !== 'aal2'){ await pedirCodigo(nivel?.nextLevel === 'aal2'); return; }
   const { data: ok } = await db.rpc('es_admin');
   if (!ok){ vista('vNo'); return; }
   vista('vApp');
@@ -297,6 +323,37 @@ $('#bLink').onclick = async () => {
   $('#lMsg').className = error ? 'msg err' : 'msg';
   $('#lMsg').textContent = !error ? 'Listo: revisá tu mail y tocá el link para entrar.' : (error.status === 429 || /rate limit|seconds/i.test(error.message)) ? 'Ya mandamos varios links hace poco: esperá un rato (hasta 1 hora) y probá de nuevo. Mientras, usá el último link que te llegó.' : 'No pudimos mandar el link. ¿El mail está bien?';
 };
+// ===== Segundo factor (app autenticadora) =====
+let mFactor = null;
+async function pedirCodigo(yaTiene){
+  vista('vMfa'); $('#mMsg').textContent = ''; $('#mCode').value = '';
+  const { data: f } = await db.auth.mfa.listFactors();
+  if (yaTiene){
+    mFactor = f.totp[0].id;
+    $('#mTit').textContent = 'Código de seguridad';
+    $('#mTxt').textContent = 'Abrí tu app autenticadora (Google Authenticator, Microsoft Authenticator o similar) y escribí el código de 6 dígitos de “Estilo Mayorista”.';
+    $('#mQr').hidden = true;
+  } else {
+    for (const x of (f.all || []).filter(x => x.factor_type === 'totp' && x.status !== 'verified')) await db.auth.mfa.unenroll({ factorId: x.id });
+    const { data, error } = await db.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Panel Estilo Mayorista', issuer: 'Estilo Mayorista' });
+    if (error){ $('#mMsg').className = 'msg err'; $('#mMsg').textContent = 'No se pudo preparar el código (' + error.message + ').'; return; }
+    mFactor = data.id;
+    $('#mTit').textContent = 'Activá el código de seguridad';
+    $('#mTxt').textContent = 'Es una sola vez. 1) Instalá Google Authenticator en tu celular. 2) Tocá “+” y escaneá este QR. 3) Escribí abajo el código de 6 dígitos que aparece.';
+    $('#mQrImg').src = data.totp.qr_code; $('#mSecret').textContent = data.totp.secret;
+    $('#mQr').hidden = false;
+  }
+  $('#mCode').focus();
+}
+$('#fMfa').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('#mCode').value.replace(/\D/g, '');
+  if (code.length !== 6){ $('#mMsg').className = 'msg err'; $('#mMsg').textContent = 'Son 6 números.'; return; }
+  $('#mMsg').className = 'msg'; $('#mMsg').textContent = 'Verificando…';
+  const { error } = await db.auth.mfa.challengeAndVerify({ factorId: mFactor, code });
+  if (error){ $('#mMsg').className = 'msg err'; $('#mMsg').textContent = /rate|many/i.test(error.message) ? 'Demasiados intentos: esperá un minuto.' : 'Código incorrecto o vencido. Probá con el que aparece ahora.'; $('#mCode').select(); return; }
+  arrancar();
+});
 $('#salir').onclick = async () => { await db.auth.signOut(); location.reload(); };
 db.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_IN' && $('#vApp').hidden) arrancar(); });
 
@@ -354,6 +411,26 @@ $('#vRango').addEventListener('click', e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   vDias = +b.dataset.d; document.querySelectorAll('#vRango .chip').forEach(x => x.classList.toggle('on', x === b)); cargarVisitas();
 });
+
+// ===== Copia de seguridad =====
+$('#bBackup').onclick = async () => {
+  const m = $('#bkMsg'); m.className = 'msg'; m.textContent = 'Preparando…';
+  const out = { creado: new Date().toISOString(), tablas: {} };
+  for (const t of ['productos','proveedor_items','pedidos','pedido_items','ajustes','rubros','subrubros','admins']){
+    const filas = [];
+    for (let i = 0; ; i += 1000){
+      const { data, error } = await db.from(t).select('*').range(i, i + 999);
+      if (error){ m.className = 'msg err'; m.textContent = 'Error en ' + t + ': ' + error.message; return; }
+      filas.push(...data); if (data.length < 1000) break;
+    }
+    out.tablas[t] = filas;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' }));
+  a.download = 'estilo-mayorista-copia-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  m.textContent = 'Listo: ' + Object.entries(out.tablas).map(([k, v]) => v.length + ' ' + k.replace('_', ' ')).join(' · ');
+};
 
 // ===== Contraseña =====
 $('#fPass').addEventListener('submit', async e => {
