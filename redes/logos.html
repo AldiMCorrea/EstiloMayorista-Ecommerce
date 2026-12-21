@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Logos para redes · Estilo Mayorista</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1080px;overflow:hidden;font-family:Outfit,system-ui,sans-serif}
+  .art{width:1080px;height:1080px;display:grid;place-items:center;position:relative}
+  .dark{background:radial-gradient(120% 90% at 50% 0%,#1d1c22 0%,#0b0b0c 62%,#050506 100%)}
+  .light{background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#f3f2ee 60%,#e7e5df 100%)}
+  .lila{background:radial-gradient(120% 90% at 50% 0%,#d6c4ff 0%,#a07ff7 55%,#7d55f0 100%)}
+  .clear{background:transparent}
+  .stack{display:flex;flex-direction:column;align-items:center;gap:44px}
+  .lock{display:flex;flex-direction:column;align-items:center;line-height:.92}
+  .wm{font-weight:600;letter-spacing:-.045em;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em .04em;margin:0 -.1em}
+  .sub{font-weight:500;font-size:.3em;letter-spacing:.42em;text-transform:uppercase;margin:.35em -.42em 0 .06em;white-space:nowrap}
+  .dark .wm,.clear .wm{background-image:linear-gradient(175deg,#fff 12%,#9a99a2 46%,#ececf0 56%,#5c5b63 94%)}
+  .dark .sub,.clear .sub{color:#a9a7ae}
+  .light .wm{background-image:linear-gradient(175deg,#3b3b42 8%,#9a99a2 44%,#26262b 58%,#0b0b0c 94%)}
+  .light .sub{color:#5f5d66}
+  .lila .wm{background:none;color:#0b0b0c}.lila .sub{color:#0b0b0c;opacity:.75}
+  .glow::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:radial-gradient(60% 80% at 50% 100%,rgb(195 168 255/.16),transparent 70%);pointer-events:none}
+  .art > *{position:relative;z-index:1}
+  .row{display:flex;align-items:center;gap:40px}
+  .row .lock{align-items:flex-start}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b8c0"/></linearGradient>
+  <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e8d96"/><stop offset="1" stop-color="#3a3940"/></linearGradient>
+  <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ececf0"/><stop offset=".55" stop-color="#9c9ba4"/><stop offset="1" stop-color="#66656d"/></linearGradient>
+  <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs></svg>
+<div id="out"></div>
+<script>
+const CUBE = (w, cinta = '#c3a8ff', borde = '', sombra = true) => `<svg width="${w}" height="${w}" viewBox="0 0 48 48" overflow="visible">${sombra ? `<ellipse cx="24" cy="45.4" rx="15" ry="2.2" fill="${sombra === 'lila' ? '#c3a8ff' : '#000'}" opacity="${sombra === 'lila' ? '.22' : '.28'}" filter="url(#blur)"/>` : ''}<path d="M24 4 42 14 24 24 6 14Z" fill="url(#gT)" ${borde}/><path d="M6 14 24 24V44L6 34Z" fill="url(#gL)" ${borde}/><path d="M42 14 24 24V44L42 34Z" fill="url(#gR)" ${borde}/><path d="M6 14 24 24 42 14" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".45" stroke-linejoin="round"/><path d="M24 24.3V44" stroke="#fff" stroke-opacity=".4" stroke-width=".4"/><path d="M13.2 10 16.8 8 34.8 18 31.2 20Z" fill="${cinta}"/><path d="M31.2 20 34.8 18V38L31.2 40Z" fill="${cinta}"/><path d="M31.2 20 34.8 18V38L31.2 40Z" fill="#000" fill-opacity=".24"/><path d="M13.2 10 31.2 20" stroke="#fff" stroke-opacity=".45" stroke-width=".35"/><path d="M31.2 20 34.8 18" stroke="#fff" stroke-opacity=".55" stroke-width=".3"/></svg>`;
+const LOCK = px => `<span class="lock" style="font-size:${px}px"><span class="wm">estilo</span><span class="sub">Mayorista</span></span>`;
+const BORDE = 'stroke="#0b0b0c" stroke-opacity=".1" stroke-width=".22"';
+const V = {
+  // Foto de perfil: el círculo recorta las esquinas, todo va dentro del 70% central
+  'perfil-oscuro':      `<div class="art dark glow">${CUBE(560, '#c3a8ff', '', 'lila')}</div>`,
+  'perfil-claro':       `<div class="art light">${CUBE(560, '#7d55f0', BORDE)}</div>`,
+  'perfil-logo-oscuro': `<div class="art dark glow"><div class="stack">${CUBE(330, '#c3a8ff', '', 'lila')}${LOCK(190)}</div></div>`,
+  'perfil-logo-claro':  `<div class="art light"><div class="stack">${CUBE(330, '#7d55f0', BORDE)}${LOCK(190)}</div></div>`,
+  'perfil-lila':        `<div class="art lila"><div class="stack">${CUBE(330, '#1a1033')}${LOCK(190)}</div></div>`,
+  'logo-transparente':  `<div class="art clear"><div class="stack">${CUBE(330, '#c3a8ff', '', 'lila')}${LOCK(190)}</div></div>`,
+};
+const v = new URLSearchParams(location.search).get('v') || 'perfil-oscuro';
+document.getElementById('out').innerHTML = V[v];
+</script>
+</body>
+</html>

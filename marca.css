@@ -1,0 +1,93 @@
+/* ESTILO MAYORISTA · tokens compartidos (tienda + manual de marca)
+   Lenguaje visual de la casa (como IT'S MY DAY): negro profundo, cromo, vidrio, Outfit. Acento único: lila. */
+:root{
+  color-scheme:dark;
+  --bg:#070708; --s1:#111113; --s2:#1a1a1d; --s3:#232327;
+  --line:rgb(255 255 255/.12); --line2:rgb(255 255 255/.22);
+  --ink:#f5f4f2; --soft:#a9a7ae; --dim:#6f6d75;
+  --lila:#c3a8ff; --lila2:#9d7bff;
+  --chrome:linear-gradient(175deg,#fff 12%,#9a99a2 46%,#ececf0 56%,#5c5b63 94%);
+  --w:255 255 255; --p:20 20 22; --glow:#1c1a22; --meter:linear-gradient(90deg,#8e8d96,#fff);
+  --btn:linear-gradient(#fff,#d9d9de); --btn-ink:#0b0b0c; --btn-hi:#fff;
+  --pad:clamp(20px,5vw,76px);
+}
+/* Modo claro: hueso + cromo oscuro. Se activa por sistema o con el botón (data-theme). */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f3f0; --s1:#ffffff; --s2:#ecebe7; --s3:#e2e1dc;
+  --line:rgb(11 11 12/.1); --line2:rgb(11 11 12/.2);
+  --ink:#0b0b0c; --soft:#5f5d66; --dim:#8d8b93;
+  --lila:#7d55f0; --lila2:#6a3fe6;
+  --chrome:linear-gradient(175deg,#3b3b42 8%,#9a99a2 44%,#26262b 58%,#0b0b0c 94%);
+  --w:11 11 12; --p:255 255 255; --glow:#e4def5; --meter:linear-gradient(90deg,#b9b8c0,#0b0b0c);
+  --btn:linear-gradient(#34343a,#0b0b0c); --btn-ink:#fff; --btn-hi:rgb(255 255 255/.25);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --bg:#f4f3f0; --s1:#ffffff; --s2:#ecebe7; --s3:#e2e1dc;
+    --line:rgb(11 11 12/.1); --line2:rgb(11 11 12/.2);
+    --ink:#0b0b0c; --soft:#5f5d66; --dim:#8d8b93;
+    --lila:#7d55f0; --lila2:#6a3fe6;
+    --chrome:linear-gradient(175deg,#3b3b42 8%,#9a99a2 44%,#26262b 58%,#0b0b0c 94%);
+    --w:11 11 12; --p:255 255 255; --glow:#e4def5; --meter:linear-gradient(90deg,#b9b8c0,#0b0b0c);
+    --btn:linear-gradient(#34343a,#0b0b0c); --btn-ink:#fff; --btn-hi:rgb(255 255 255/.25);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--ink);transition:background .4s,color .4s;font:400 1.04rem/1.55 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none}
+em{font-style:normal}
+:focus-visible{outline:2px solid var(--lila);outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:15em}
+.lead{color:var(--soft);font-size:1.14rem;margin-top:16px;max-width:34em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--lila)}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Botones: plata y vidrio */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;font-weight:600;padding:15px 28px;border-radius:99px;color:var(--btn-ink);background:var(--btn);box-shadow:inset 0 1px 0 var(--btn-hi),inset 0 -6px 12px -8px rgb(0 0 0/.35);transition:transform .3s cubic-bezier(.2,.9,.3,1),background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.sm{padding:10px 18px;font-size:.95rem}
+.btn.glass{color:var(--ink);background:rgb(var(--w)/.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(var(--w)/.14)}
+.btn.glass:hover{background:rgb(var(--w)/.14)}
+/* lila siempre con texto oscuro */
+.btn.lila{color:#140a26;background:linear-gradient(#e2d6ff,#b596ff);box-shadow:inset 0 1px 0 #f3eeff,inset 0 -6px 12px -8px rgb(40 0 90/.45)}
+
+.draft{position:relative;z-index:25;background:#000;color:#a9a7ae;font-size:.82rem;text-align:center;padding:7px 16px;border-bottom:1px solid var(--line)}
+.draft a{color:#f5f4f2;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Logo =====
+   Isotipo: bulto cerrado en isométrico, cromado, con cinta lila. Logotipo: "estilo" cromado + MAYORISTA espaciado. */
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink)}
+.cube{width:40px;height:40px;flex:none;overflow:visible}
+.lock{display:inline-flex;flex-direction:column;font-size:28px;line-height:.92}
+.lock .wm{font-weight:600;font-size:1em;letter-spacing:-.045em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em .04em;margin:0 -.1em}
+.lock .sub{font-weight:500;font-size:.3em;letter-spacing:.42em;text-transform:uppercase;color:var(--soft);margin:.35em -.42em 0 .06em;white-space:nowrap}
+.lock.flat .wm{background:none;color:currentColor}
+.lock.flat .sub{color:currentColor;opacity:.75}
+
+.theme{width:44px;height:44px;padding:0;border-radius:50%;flex:none}
+.theme svg{width:19px;height:19px}
+.theme .sun{display:none}
+:root[data-theme="light"] .theme .sun{display:block}
+:root[data-theme="light"] .theme .moon{display:none}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .theme .sun{display:block}:root:not([data-theme="dark"]) .theme .moon{display:none}}
+
+@keyframes cubeIn{from{opacity:0;transform:translateY(6px) scale(.8)}}
+@keyframes tape{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cube.anim{animation:cubeIn .6s cubic-bezier(.2,.9,.3,1.2) both}
+.cube.anim .tape{animation:tape .8s .35s cubic-bezier(.2,.8,.2,1) both}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
