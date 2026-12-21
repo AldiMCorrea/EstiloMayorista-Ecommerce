@@ -70,6 +70,9 @@
   .empty{color:var(--soft);padding:40px 0;text-align:center}
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
   .kpi{padding:18px 20px}.kpi small{display:block;color:var(--soft);font-size:.82rem}.kpi b{display:block;font-size:2rem;font-weight:500;letter-spacing:-.03em;margin-top:4px}
+  .vfil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-6px 0 14px}
+  .vfil select{width:auto;min-width:190px}
+  .clic .vrow{cursor:pointer}.clic .vrow:hover .k{color:var(--lila)}
   .vbox h3{font-size:1rem;font-weight:600;margin:0 0 14px}
   .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
   .vbars{display:flex;align-items:flex-end;gap:4px;height:180px;padding-top:18px}
@@ -192,10 +195,17 @@
       <div class="chips" id="vRango">
         <button class="chip" data-d="1">Hoy</button><button class="chip on" data-d="7">7 días</button><button class="chip" data-d="30">30 días</button><button class="chip" data-d="90">90 días</button>
       </div>
+      <div class="vfil">
+        <select id="vPais" aria-label="País"><option value="">Todos los países</option></select>
+        <select id="vProv" aria-label="Provincia"><option value="">Todas las provincias</option></select>
+        <button class="btn glass sm" id="vLimpiar" hidden>Quitar filtros</button>
+      </div>
       <div class="kpis" id="vKpis"></div>
       <div class="card vbox"><h3>Visitas por día</h3><div class="vbars" id="vDias"></div></div>
       <div class="vgrid">
         <div class="card vbox"><h3>¿De dónde llegan?</h3><div id="vOrig"></div><p class="hint">Para saber qué red trae más gente, usá estos links: <b>estilomayorista.com/?r=ig</b> en Instagram, <b>?r=tt</b> en TikTok, <b>?r=fb</b> en Facebook y <b>?r=wa</b> en WhatsApp.</p></div>
+        <div class="card vbox"><h3>Países</h3><div id="vPaises" class="clic"></div></div>
+        <div class="card vbox"><h3>Provincias de Argentina</h3><div id="vProvs" class="clic"></div></div>
         <div class="card vbox"><h3>Celular o compu</h3><div id="vDisp"></div></div>
         <div class="card vbox"><h3>Lo más buscado</h3><div id="vBusq"></div></div>
         <div class="card vbox"><h3>Lo más agregado al pedido</h3><div id="vProd"></div></div>
@@ -295,16 +305,16 @@ $('#tabs').addEventListener('click', e => {
 });
 
 // ===== Visitas =====
-let vDias = 7;
+let vDias = 7, vPais = '', vProv = '';
 const nf = n => Number(n || 0).toLocaleString('es-AR');
 function vLista(el, rows, vacio){
   if (!rows || !rows.length){ el.innerHTML = `<p class="empty" style="padding:18px 0">${vacio}</p>`; return; }
   const max = Math.max(...rows.map(r => r.n));
-  el.innerHTML = rows.map(r => `<div class="vrow"><span class="k">${esc(String(r.k))}</span><span class="bar"><i style="width:${Math.max(3, r.n / max * 100)}%"></i></span><b class="num">${nf(r.n)}</b></div>`).join('');
+  el.innerHTML = rows.map(r => `<div class="vrow" data-k="${esc(String(r.k))}"><span class="k">${esc(String(r.k))}</span><span class="bar"><i style="width:${Math.max(3, r.n / max * 100)}%"></i></span><b class="num">${nf(r.n)}</b></div>`).join('');
 }
 async function cargarVisitas(){
   $('#vKpis').innerHTML = '<p class="empty" style="padding:20px 0">Cargando…</p>';
-  const { data: d, error } = await db.rpc('estadisticas', { dias: vDias });
+  const { data: d, error } = await db.rpc('estadisticas', { dias: vDias, f_pais: vPais || null, f_prov: vProv || null });
   if (error){ $('#vKpis').innerHTML = `<p class="empty">No se pudieron cargar las visitas (${esc(error.message)}).</p>`; return; }
   const conv = d.personas ? Math.round(d.pedidos / d.personas * 1000) / 10 : 0;
   $('#vKpis').innerHTML = [['Visitas', d.visitas], ['Personas', d.personas], ['Productos agregados', d.agregados], ['Pedidos', d.pedidos]]
@@ -315,11 +325,22 @@ async function cargarVisitas(){
   $('#vDias').innerHTML = dias.map(x => `<div class="vcol" title="${fmt(x.dia)}: ${x.visitas} visitas · ${x.personas} personas"><span class="n num">${x.visitas || ''}</span><i style="height:${x.visitas / maxD * 100}%"></i><small>${dias.length > 14 ? (+x.dia.slice(8) % 5 === 1 ? fmt(x.dia) : '') : fmt(x.dia)}</small></div>`).join('');
   vLista($('#vOrig'), d.origenes, 'Todavía no hay visitas.');
   vLista($('#vDisp'), d.dispositivos, 'Todavía no hay visitas.');
+  vLista($('#vPaises'), d.paises, 'Todavía no hay visitas.');
+  vLista($('#vProvs'), d.provincias, 'Todavía no hay visitas desde Argentina.');
+  const opts = (sel, lista, todos, actual) => { sel.innerHTML = `<option value="">${todos}</option>` + (lista || []).map(k => `<option${k === actual ? ' selected' : ''}>${esc(k)}</option>`).join(''); };
+  opts($('#vPais'), d.opc_paises, 'Todos los países', vPais);
+  opts($('#vProv'), d.opc_provs, 'Todas las provincias', vProv);
+  $('#vLimpiar').hidden = !vPais && !vProv;
   vLista($('#vBusq'), d.busquedas, 'Todavía nadie buscó nada.');
   vLista($('#vProd'), d.productos, 'Todavía nadie agregó productos.');
   const hs = d.horas || [], maxH = Math.max(1, ...hs.map(x => x.n));
   $('#vHoras').innerHTML = hs.map(x => `<div class="vcol" title="${x.h}:00 a ${x.h}:59 · ${x.n} visitas"><i style="height:${x.n / maxH * 100}%"></i><small>${x.h % 3 === 0 ? x.h + 'h' : ''}</small></div>`).join('');
 }
+$('#vPais').addEventListener('change', e => { vPais = e.target.value; vProv = ''; cargarVisitas(); });
+$('#vProv').addEventListener('change', e => { vProv = e.target.value; cargarVisitas(); });
+$('#vLimpiar').addEventListener('click', () => { vPais = vProv = ''; cargarVisitas(); });
+$('#vPaises').addEventListener('click', e => { const r = e.target.closest('[data-k]'); if (!r) return; vPais = r.dataset.k; vProv = ''; cargarVisitas(); });
+$('#vProvs').addEventListener('click', e => { const r = e.target.closest('[data-k]'); if (!r) return; vPais = 'Argentina'; vProv = r.dataset.k; cargarVisitas(); });
 $('#vRango').addEventListener('click', e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   vDias = +b.dataset.d; document.querySelectorAll('#vRango .chip').forEach(x => x.classList.toggle('on', x === b)); cargarVisitas();

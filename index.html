@@ -813,7 +813,7 @@
     <h4>Dónde se guardan</h4>
     <p>Tu pedido queda guardado en nuestro sistema para poder seguirlo. Esta web además recuerda tus datos y tu carrito en tu navegador, para que no tengas que escribirlos de nuevo. Podés borrarlos limpiando los datos del sitio en tu navegador.</p>
     <h4>Estadísticas anónimas</h4>
-    <p>Contamos cuántas personas visitan la tienda, desde qué red llegan, si usan celular o compu, qué buscan y qué productos agregan, para mejorar la tienda. Usamos un número al azar guardado en tu navegador, sin tu nombre ni ningún dato personal, y no usamos cookies de publicidad.</p>
+    <p>Contamos cuántas personas visitan la tienda, desde qué país y provincia (aproximados), desde qué red llegan, si usan celular o compu, qué buscan y qué productos agregan, para mejorar la tienda. Para saber el país y la provincia se consulta un servicio de ubicación por IP (GeoJS); no guardamos tu IP ni tu ciudad. Usamos un número al azar guardado en tu navegador, sin tu nombre ni ningún dato personal, y no usamos cookies de publicidad.</p>
     <h4>Tus derechos</h4>
     <p>Podés pedirnos ver, corregir o borrar tus datos cuando quieras, escribiendo a <a href="mailto:mayoristaestilo@gmail.com">mayoristaestilo@gmail.com</a> o por WhatsApp. Ley 25.326 de Protección de Datos Personales.</p>
   </div>
@@ -933,11 +933,27 @@ const ORIGEN = (() => {
   return h.slice(0, 40);
 })();
 const DISP = matchMedia('(max-width: 820px), (pointer: coarse)').matches ? 'celular' : 'compu';
+// País y provincia aproximados (sin guardar IP ni ciudad); se consulta una vez por sesión
+const PROV_AR = {'Buenos Aires F.D.':'CABA','Ciudad Autonoma de Buenos Aires':'CABA','Autonomous City of Buenos Aires':'CABA','Cordoba':'Córdoba','Tucuman':'Tucumán','Neuquen':'Neuquén','Rio Negro':'Río Negro','Entre Rios':'Entre Ríos','Santa Fe':'Santa Fe','Tierra del Fuego, Antartida e Islas del Atlantico Sur':'Tierra del Fuego'};
+const GEO = !STATS ? Promise.resolve({}) : (() => {
+  try { const g = JSON.parse(sessionStorage.getItem('em-geo')); if (g) return Promise.resolve(g); } catch(e){}
+  return Promise.race([
+    fetch('https://get.geojs.io/v1/ip/geo.json').then(r => r.json()).then(d => {
+      let pais = d.country_code ? (() => { try { return new Intl.DisplayNames(['es'], {type:'region'}).of(d.country_code); } catch(e){ return d.country; } })() : null;
+      let provincia = d.region || null;
+      if (d.country_code === 'AR' && provincia) provincia = PROV_AR[provincia] || provincia;
+      const g = {pais: pais && pais.slice(0, 40), provincia: provincia && provincia.slice(0, 60)};
+      try { sessionStorage.setItem('em-geo', JSON.stringify(g)); } catch(e){}
+      return g;
+    }),
+    new Promise(r => setTimeout(() => r({}), 2500))
+  ]).catch(() => ({}));
+})();
 function stat(evento, dato = null){
   if (!STATS) return;
-  fetch(`${SB}/rest/v1/visitas`, {method:'POST', keepalive:true,
+  GEO.then(g => fetch(`${SB}/rest/v1/visitas`, {method:'POST', keepalive:true,
     headers:{apikey:KEY, Authorization:`Bearer ${KEY}`, 'Content-Type':'application/json', Prefer:'return=minimal'},
-    body: JSON.stringify({visitante: VID, evento, origen: ORIGEN, dispositivo: DISP, dato: dato == null ? null : String(dato).slice(0, 80)})}).catch(() => {});
+    body: JSON.stringify({visitante: VID, evento, origen: ORIGEN, dispositivo: DISP, pais: g.pais || null, provincia: g.provincia || null, dato: dato == null ? null : String(dato).slice(0, 80)})})).catch(() => {});
 }
 stat('visita');
 let ultBusq = '';
