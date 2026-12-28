@@ -330,6 +330,7 @@
   .mega-r .subs-g .n{font-size:.8rem;color:var(--dim)}
   .mega .mhead{display:none}
   .mega-r .subs-g .only-m{display:none}
+  @media(min-width:1101px){#megaL [data-lila]{display:none}}
   .scrim2{position:fixed;inset:0;z-index:28;background:rgb(0 0 0/.25)}
 
   /* ===== Banner de promo ===== */
@@ -582,9 +583,16 @@
   .bin button{width:46px;height:46px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;color:#140a26;background:#c3a8ff;cursor:pointer}
   .bin button svg{width:19px;height:19px}
   .open .botfab,.open .botp{display:none}
+  .talles{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .talles .tl{flex-basis:100%;font-size:.84rem;color:var(--soft)}
+  .talles button{min-width:44px;height:40px;padding:0 10px;border:0;border-radius:12px;background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer}
+  .talles button[aria-pressed="true"]{background:#c3a8ff;color:#140a26;box-shadow:none}
+  .talles.falta .tl{color:var(--ink);font-weight:600}
+  .talles.falta button{box-shadow:inset 0 0 0 1.5px var(--lila)}
   @media(max-width:1100px){
     .botfab{right:14px;bottom:96px;width:58px;height:58px;border-radius:20px}
     .botfab .hi{right:66px;bottom:10px}
+    .botfab.tapa{opacity:0;visibility:hidden;pointer-events:none}
     .botp{z-index:72;left:0;right:0;bottom:0;width:100%;height:min(86dvh,640px);border-radius:26px 26px 0 0;transform-origin:center bottom}
     .bin{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   }
@@ -970,6 +978,30 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const rub = id => RUBROS.find(r => r.id === id) || {id, n:'Varios'};
 
+// Talles: se leen del nombre del producto ("talle M al XXL", "talles 46 al 54", "M/L XL/XXL").
+// Con menos de dos opciones no se muestra selector.
+const LETRAS = ['S','M','L','XL','XXL','3XL','4XL','5XL'];
+function talles(nombre){
+  const n = nombre.toUpperCase().replace(/(\d)\s+XL\b/g, '$1XL').replace(/\bXXXL\b/g, '3XL').replace(/\s*\/\s*/g, '/');
+  const L = '(5XL|4XL|3XL|XXL|XL|L|M|S)', conTalle = /\bTALLES?\b/.test(n);
+  let m = n.match(new RegExp(`\\b${L}\\s+AL?\\s+${L}\\b`));
+  if (m){ const a = LETRAS.indexOf(m[1]), b = LETRAS.indexOf(m[2]); if (a < b) return LETRAS.slice(a, b + 1); }
+  m = conTalle && n.match(/\bTALLES?\s+(?:DEL?\s+)?(\d{2,3})\s+AL?\s+(\d{2,3})\b/);
+  if (m){
+    const a = +m[1], b = +m[2], paso = a >= 70 ? 5 : 2, out = [];   // corpiños de 5 en 5, el resto de 2 en 2
+    if (a < b && (b - a) % paso === 0 && (b - a) / paso <= 12){ for (let i = a; i <= b; i += paso) out.push(String(i)); return out; }
+  }
+  if (/TALLE ÚNICO Y TALLE ESPECIAL/.test(n)) return ['Único', 'Especial'];
+  const dobles = n.match(/\b(?:\d{2}\/\d{2}|(?:XXL|XL|L|M|S)\/(?:XXL|XL|L|M|S))(?![\w/])/g) || [];
+  if (dobles.length > 1) return [...new Set(dobles)];
+  if (conTalle && !dobles.length){
+    const sueltos = [...new Set(n.slice(n.search(/\bTALLES?\b/)).match(/\b(?:5XL|4XL|3XL|XXL|XL|L|M|S)\b/g) || [])];
+    if (sueltos.length > 1) return sueltos.sort((a,b) => LETRAS.indexOf(a) - LETRAS.indexOf(b));
+  }
+  if (/\bM\s*,\s*L\s*(,|Y)\s*XL\b/.test(n)) return ['M','L','XL'];
+  return [];
+}
+
 async function sb(path, from, to){
   const res = await fetch(`${SB}/rest/v1/${path}`, {headers:{apikey:KEY, Authorization:`Bearer ${KEY}`, ...(to != null ? {Range:`${from}-${to}`} : {})}});
   if (!res.ok) throw new Error(res.status);
@@ -982,7 +1014,7 @@ async function cargar(){
     sb('ajustes?select=clave,valor'),
     ...[0,1,2].map(i => sb('productos?select=id,nombre,precio,rubro_id,subrubro_id,estado,foto,promo,destacado,fb_clics&order=fb_clics.desc,id', i*1000, i*1000+999))
   ]);
-  P = pages.flat().map(x => ({id:x.id, r:x.rubro_id || 'varios', s:x.subrubro_id, dest:x.destacado, n:x.nombre, p:x.precio, foto:x.foto, promo:x.promo, ag:x.estado === 'agotado', clics:x.fb_clics || 0, k:fold(x.nombre)}));
+  P = pages.flat().map(x => ({id:x.id, r:x.rubro_id || 'varios', s:x.subrubro_id, dest:x.destacado, n:x.nombre, p:x.precio, foto:x.foto, promo:x.promo, ag:x.estado === 'agotado', clics:x.fb_clics || 0, k:fold(x.nombre), t:talles(x.nombre)}));
   const cuenta = P.reduce((m,p) => (m[p.r] = (m[p.r] || 0) + 1, m), {});
   RUBROS = rs.filter(r => cuenta[r.id]).map(r => {
     const tapa = P.find(p => p.r === r.id && !p.ag && p.foto);   // la foto del más visto del rubro
@@ -1027,6 +1059,7 @@ function tarjeta(p){
     <div class="cb">
       <h3>${esc(p.n)}</h3>
       <div class="price"><b class="num">${money(p.p)}</b></div>
+      ${p.t.length && !p.ag ? `<div class="talles" role="group" aria-label="Talle"><span class="tl">Elegí tu talle</span>${p.t.map(t => `<button type="button" data-talle="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>` : ''}
       ${p.ag ? '<p class="soldtxt">Sin stock por ahora. Consultale a Rocío si vuelve.</p>' : `<div class="add"><div class="step"><button data-d="-1" aria-label="Restar">−</button><input class="num" type="number" min="1" value="1" aria-label="Cantidad"><button data-d="1" aria-label="Sumar">+</button></div><button class="btn go" data-id="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg><span>Agregar</span></button></div>`}
     </div></article>`;
 }
@@ -1037,7 +1070,8 @@ function pintarRubros(){
   $('#rubrosGrid').innerHTML = RUBROS.map(r => `<button class="rubro" data-f="${r.id}">${r.foto ? `<img src="${MINI(r.foto)}" data-full="${FOTO(r.foto)}" alt="" loading="lazy" decoding="async" onerror="sinFoto(this)">` : PH}<div><b>${esc(r.n)}</b><span>${r.c} productos</span></div></button>`).join('');
   // Menú: lista de categorías a la izquierda
   $('#megaL').innerHTML = `<button class="all" data-cat="all">${ico('box')}Ver todos los productos<span class="n">${P.length}</span></button>` +
-    RUBROS.map(r => `<button data-cat="${r.id}">${ico(r.ic)}${esc(r.n)}<span class="n">${r.c}</span></button>`).join('');
+    RUBROS.map(r => `<button data-cat="${r.id}">${ico(r.ic)}${esc(r.n)}<span class="n">${r.c}</span></button>`).join('') +
+    `<button class="only-m" data-lila>${ico('spark')}Ayuda con Lila</button>`;
   megaShow(RUBROS[0].id);
 }
 function megaShow(id){
@@ -1054,6 +1088,7 @@ $('#catBtn').onclick = () => $('#mega').hidden ? megaOpen() : megaClose();
 $('#megaClose').onclick = $('#scrim2').onclick = megaClose;
 $('#megaL').addEventListener('mouseover', e => { const b = e.target.closest('[data-cat]'); if (b && b.dataset.cat !== 'all' && !mq.matches) megaShow(b.dataset.cat); });
 $('#megaL').addEventListener('click', e => {
+  if (e.target.closest('[data-lila]')){ megaClose(); botAbrir(); return; }
   const b = e.target.closest('[data-cat]'); if (!b) return;
   if (b.dataset.cat === 'all'){ irA({cats:[], sub:null}); return; }
   if (mq.matches){ megaShow(b.dataset.cat); $('#mega').classList.add('sub'); } else irA({cats:[b.dataset.cat], sub:null});
@@ -1222,10 +1257,24 @@ document.addEventListener('click', e => {
   if (r){ irA({cats:[r.dataset.f], sub:null}); return; }
   const st = e.target.closest('.step button, .qty button');
   if (st && st.closest('.step')){ const i = st.parentNode.querySelector('input'); i.value = Math.max(1, (+i.value || 1) + +st.dataset.d); }
+  const ta = e.target.closest('[data-talle]');
+  if (ta){
+    const caja = ta.closest('.talles'); caja.classList.remove('falta'); caja.querySelector('.tl').textContent = 'Elegí tu talle';
+    caja.querySelectorAll('[data-talle]').forEach(b => b.setAttribute('aria-pressed', b === ta));
+    return;
+  }
   const go = e.target.closest('.go');
   if (go){
+    const caja = go.closest('.card').querySelector('.talles');
+    const talle = caja?.querySelector('[aria-pressed="true"]')?.dataset.talle;
+    if (caja && !talle){
+      caja.classList.remove('falta'); void caja.offsetWidth; caja.classList.add('falta');
+      caja.querySelector('.tl').textContent = 'Falta elegir el talle'; caja.querySelector('button').focus({preventScroll:true});
+      caja.scrollIntoView({block:'nearest'}); return;
+    }
+    const clave = go.dataset.id + (talle ? '|' + talle : '');
     const q = Math.max(1, +go.parentNode.querySelector('input').value || 1);
-    cart[go.dataset.id] = (cart[go.dataset.id] || 0) + q; save(); stat('agregar', go.dataset.id);
+    cart[clave] = (cart[clave] || 0) + q; save(); stat('agregar', go.dataset.id);
     const lbl = go.querySelector('span'); if (lbl){ lbl.textContent = '¡Agregado!'; } go.classList.add('ok');
     setTimeout(() => { if (lbl) lbl.textContent = 'Agregar'; go.classList.remove('ok'); }, 1300);
     agregado(go.closest('.card'));
@@ -1259,14 +1308,16 @@ $('#more').addEventListener('click', () => { shown += per; render(false); });
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('em-cart2')) || {}; } catch(e){}
 localStorage.removeItem('em-cart'); // carrito de la versión de demo
-const items = () => Object.keys(cart).map(id => ({p: P.find(x => x.id == id && !x.ag), q: cart[id]})).filter(x => x.p);
+// Cada renglón del pedido es "id" o "id|talle". Si un producto con talles quedó guardado sin talle, se descarta.
+const items = () => Object.keys(cart).map(clave => { const [id, t = ''] = clave.split('|'); return {clave, t, p: P.find(x => x.id == id && !x.ag), q: cart[clave]}; })
+  .filter(x => x.p && (x.p.t.length ? x.p.t.includes(x.t) : !x.t));
 const total = () => items().reduce((a,{p,q}) => a + p.p*q, 0);
 function save(){ localStorage.setItem('em-cart2', JSON.stringify(cart)); drawCart(); }
 function drawCart(){
   const list = items();
   const n = list.reduce((a,x) => a + x.q, 0);
   $('#count').hidden = $('#count2').hidden = !n; $('#count').textContent = $('#count2').textContent = n;
-  $('#lines').innerHTML = list.length ? list.map(({p,q}) => `<div class="line"><img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)"><div><b>${esc(p.n)}</b><small class="num">${money(p.p)} c/u</small><div class="qty"><button data-q="-1" data-id="${p.id}" aria-label="Restar">−</button><span class="num">${q}</span><button data-q="1" data-id="${p.id}" aria-label="Sumar">+</button></div></div><div class="r"><span class="num">${money(p.p*q)}</span><button class="rm" data-rm="${p.id}" aria-label="Quitar ${esc(p.n)}" title="Quitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></button></div></div>`).join('')
+  $('#lines').innerHTML = list.length ? list.map(({p,q,t,clave}) => `<div class="line"><img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)"><div><b>${esc(p.n)}</b><small class="num">${money(p.p)} c/u${t ? ` · Talle ${esc(t)}` : ''}</small><div class="qty"><button data-q="-1" data-id="${esc(clave)}" aria-label="Restar">−</button><span class="num">${q}</span><button data-q="1" data-id="${esc(clave)}" aria-label="Sumar">+</button></div></div><div class="r"><span class="num">${money(p.p*q)}</span><button class="rm" data-rm="${esc(clave)}" aria-label="Quitar ${esc(p.n)}" title="Quitar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></button></div></div>`).join('')
     : '<p class="dempty">Tu pedido está vacío.<br>Sumá productos desde la tienda.</p>';
   $('#tot').textContent = $('#tot2').textContent = money(total());
   $('#toForm').disabled = !list.length;
@@ -1307,7 +1358,7 @@ form.addEventListener('submit', e => {
   if (miss.length){ $('#ferr').textContent = 'Falta completar: ' + miss.join(', ') + '.'; $('#ferr').hidden = false; $('#ferr').scrollIntoView({block:'nearest'}); return; }
   $('#ferr').hidden = true;
   localStorage.setItem('em-cliente', JSON.stringify(f));
-  const lines = items().map(({p,q}) => `• ${q} x ${p.n} (${money(p.p)} c/u)`);
+  const lines = items().map(({p,q,t}) => `• ${q} x ${p.n}${t ? ` · Talle elegido: ${t}` : ''} (${money(p.p)} c/u)`);
   let entrega = '';
   if (f.entrega === 'retiro') entrega = 'Retiro en ' + (f.ciudad_ret || 'Salta Capital');
   if (f.entrega === 'uber') entrega = `Envío por Uber Moto, ${f.ciudad}\nDirección: ${f.dir_uber}${f.ref ? '\nReferencias: ' + f.ref : ''}`;
@@ -1315,14 +1366,18 @@ form.addEventListener('submit', e => {
   // Código del pedido: sale en el WhatsApp y queda guardado en el panel de Rocío
   const AZ = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const codigo = 'EM-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), n => AZ[n % AZ.length]).join('');
-  const pedido = {codigo, cliente:f.nombre, whatsapp:f.tel, entrega:f.entrega, notas:f.notas || null,
+  // En la base va un renglón por producto (suma de talles); los talles elegidos viajan en las notas, que Rocío ve en el panel
+  const suma = {}; items().forEach(({p,q}) => suma[p.id] = (suma[p.id] || 0) + q);
+  const conTalle = items().filter(x => x.t).map(({p,q,t}) => `${q} x ${p.n.slice(0, 40)}: ${t}`);
+  const notas = [conTalle.length ? 'TALLES: ' + conTalle.join('; ') : '', f.notas?.trim() || ''].filter(Boolean).join(' · ') || null;
+  const pedido = {codigo, cliente:f.nombre, whatsapp:f.tel, entrega:f.entrega, notas,
     ciudad: f.entrega === 'uber' ? f.ciudad : f.entrega === 'retiro' ? f.ciudad_ret : null,
     direccion: f.entrega === 'uber' ? f.dir_uber : f.entrega === 'pais' ? f.dir_pais : null,
     referencias: f.entrega === 'uber' ? f.ref : null,
     provincia: f.entrega === 'pais' ? f.prov : null, localidad: f.entrega === 'pais' ? f.loc : null,
     cp: f.entrega === 'pais' ? f.cp : null, dni: f.entrega === 'pais' ? f.dni : null,
     empresa_envio: f.entrega === 'pais' ? f.empresa : f.entrega === 'uber' ? 'Uber Moto' : null,
-    items: items().map(({p,q}) => ({id:p.id, cantidad:q}))};
+    items: Object.entries(suma).map(([id, cantidad]) => ({id:+id, cantidad}))};
   stat('pedido', codigo);
   fetch(`${SB}/rest/v1/rpc/crear_pedido`, {method:'POST', keepalive:true,
     headers:{apikey:KEY, Authorization:`Bearer ${KEY}`, 'Content-Type':'application/json'}, body:JSON.stringify({p:pedido})}).catch(() => {});
@@ -1397,7 +1452,7 @@ function bProductos(q){
   const r = P.filter(p => !p.ag && w.every(x => p.k.includes(x) || fold(rub(p.r).n).includes(x) || fold(sub(p.s)?.n || '').includes(x))).sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics));
   if (!r.length) return false;
   bDice(`Encontré <b>${r.length.toLocaleString('es-AR')}</b> ${r.length === 1 ? 'producto' : 'productos'}. Estos son los más pedidos:`, () => {
-    bAdd(r.slice(0,4).map(p => `<div class="bprod">${p.foto ? `<img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)">` : PH}<div><b>${esc(p.n)}</b><small class="num">${money(p.p)}</small></div><button data-badd="${p.id}">Agregar</button></div>`).join('') + (r.length > 4 ? `<button class="bmore" data-bver="${esc(q)}">Ver los ${r.length.toLocaleString('es-AR')} en la tienda →</button>` : ''), 'bprods');
+    bAdd(r.slice(0,4).map(p => `<div class="bprod">${p.foto ? `<img src="${MINI(p.foto)}" data-full="${FOTO(p.foto)}" alt="" onerror="sinFoto(this)">` : PH}<div><b>${esc(p.n)}</b><small class="num">${money(p.p)}</small></div>${p.t.length ? `<button data-btalle="${p.id}">Elegir talle</button>` : `<button data-badd="${p.id}">Agregar</button>`}</div>`).join('') + (r.length > 4 ? `<button class="bmore" data-bver="${esc(q)}">Ver los ${r.length.toLocaleString('es-AR')} en la tienda →</button>` : ''), 'bprods');
   });
   return true;
 }
@@ -1437,6 +1492,7 @@ function botAbrir(){
   if (!botIniciado){ botIniciado = true; bDice('¡Hola! Soy <b>Lila</b> 👋, la asistente de compra de Estilo Mayorista. Te ayudo a encontrar productos, contarte cómo comprar o conectarte con Rocío.', () => setTimeout(bOpciones, 350)); }
   if (innerWidth > 1100) setTimeout(() => $('#bTxt').focus(), 300);
 }
+function irATexto(){ Object.assign(F, {cats:[], sub:null, disp:false, min:null, max:null}); render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); }
 function botCerrar(){ $('#botP').hidden = true; }
 $('#botFab').onclick = () => $('#botP').hidden ? botAbrir() : botCerrar();
 $('#botX').onclick = botCerrar;
@@ -1445,10 +1501,15 @@ $('#bMsgs').addEventListener('click', e => {
   const o = e.target.closest('[data-b]'); if (o){ bAdd(esc(o.textContent), 'bm me'); o.closest('.bopts').remove(); bAccion(o.dataset.b); return; }
   const a = e.target.closest('[data-badd]');
   if (a){ const id = a.dataset.badd; cart[id] = (cart[id] || 0) + 1; save(); stat('agregar', id); a.textContent = '¡Listo!'; a.classList.add('ok'); agregado(null, a.closest('.bprod').querySelector('img, .ph')); setTimeout(() => { a.textContent = 'Agregar'; a.classList.remove('ok'); }, 1300); return; }
+  const bt = e.target.closest('[data-btalle]');
+  if (bt){ const p = P.find(x => x.id == bt.dataset.btalle); $('#q').value = p.n; irATexto(); return; }
   const v = e.target.closest('[data-bver]'); if (v){ $('#q').value = v.dataset.bver; F.cats = []; F.sub = null; render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); return; }
   if (e.target.closest('[data-bclose]')) botCerrar();
 });
 setTimeout(() => { if ($('#botP').hidden) $('#botHi').hidden = true; }, 9000);
+// En celular el botón flotante se esconde mientras hay productos en pantalla (tapaba "Agregar"); Lila sigue en el menú Categorías
+const zonas = new Set(), ioFab = new IntersectionObserver(es => { es.forEach(e => zonas[e.isIntersecting ? 'add' : 'delete'](e.target)); $('#botFab').classList.toggle('tapa', zonas.size > 0); });
+['#grid', '#rail'].forEach(z => ioFab.observe($(z)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ botCerrar(); $('#pmodal').hidden = true; } });
 
 // threshold 0: secciones muy altas (catálogo con muchos productos en celular) nunca llegan al 10% visible
