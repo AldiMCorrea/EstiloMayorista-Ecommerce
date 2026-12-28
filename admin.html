@@ -97,8 +97,8 @@
   .pr{display:grid;grid-template-columns:56px minmax(0,1fr) 130px 140px 90px 120px 60px;gap:10px;align-items:center;padding:8px 10px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
   .pr img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--s2)}
   .pr input,.pr select{padding:8px 10px}
-  .pr .nm{display:grid;gap:6px}
-  .pr .costo{font-size:.76rem;color:var(--dim);white-space:nowrap}
+  .pr .nm{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+  .pr .costo{font-size:.76rem;color:var(--dim)}
   .pr .nm .cat{font-size:.82rem;padding:6px 10px;color:var(--soft)}
   .pr .ok{font-size:.8rem;color:var(--lila);opacity:0;transition:opacity .3s}
   .pr .ok.show{opacity:1}
@@ -106,6 +106,11 @@
   .pr label.chk input{width:auto}
   .phead{display:grid;grid-template-columns:56px minmax(0,1fr) 130px 140px 90px 120px 60px;gap:10px;padding:0 10px 4px;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
   .more{display:flex;margin:18px auto 0}
+  .imp{margin:0 0 14px}.imp summary{cursor:pointer;font-weight:500}.imp .hint{font-size:.85rem;color:var(--dim);margin-top:10px}
+  .imp textarea{width:100%}.imp .row select,.imp .row input{width:auto}
+  .ilista{max-height:340px;overflow:auto;margin-top:10px;font-size:.88rem}
+  .ilista div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .ilista small{grid-column:1/-1;color:var(--dim)}
   /* Ajustes */
   .aj{max-width:640px}
   .aj .hint{font-size:.85rem;color:var(--dim);margin-top:6px}
@@ -200,8 +205,16 @@
         <input id="pq" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
         <select id="pr" aria-label="Rubro"><option value="">Todos los rubros</option></select>
         <select id="pe" aria-label="Estado"><option value="">Todos los estados</option><option value="disponible">Disponibles</option><option value="agotado">Agotados</option><option value="oculto">Ocultos</option></select>
-        <select id="po" aria-label="Origen"><option value="">Todos los orígenes</option><option value="fb">Marketplace</option><option value="braja">Braja Express</option></select>
+        <select id="po" aria-label="Origen"><option value="">Todos los orígenes</option><option value="fb">Marketplace</option><option value="braja">Braja Express</option><option value="inova">Inova ARG</option></select>
       </div>
+      <details class="card imp" id="imp">
+        <summary>Cargar lista de Inova ARG</summary>
+        <p class="hint">Copiá las celdas del Excel (con la fila de títulos) y pegalas acá, o elegí un archivo CSV. Títulos que reconoce: Producto, Precio, Código, Stock, Link. Todo entra <b>oculto</b>: no se ve en la tienda hasta que lo pases a Disponible.</p>
+        <div class="row" style="margin:12px 0"><input id="iFile" type="file" accept=".csv,.tsv,.txt" aria-label="Archivo CSV"></div>
+        <textarea id="iTxt" rows="6" aria-label="Lista del proveedor" placeholder="Producto&#9;Precio&#9;Código"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn glass" type="button" id="iVer">Revisar lista</button><button class="btn" type="button" id="iOk" hidden></button><span class="msg" id="iMsg"></span></div>
+        <div class="ilista" id="iLista"></div>
+      </details>
       <p class="msg" id="pInfo" style="margin:0 0 10px"></p>
       <div class="phead"><span></span><span>Producto y categoría</span><span>Precio</span><span>Estado</span><span>Destacado</span><span>Etiqueta</span><span></span></div>
       <div class="prods" id="prods"></div>
@@ -607,7 +620,7 @@ async function cargarProductos(){
   const [{ data: rs }, { data: ss }, { data: cs }, ...pages] = await Promise.all([
     db.from('rubros').select('id,nombre').order('orden'),
     db.from('subrubros').select('id,rubro_id,nombre').order('orden'),
-    db.from('proveedor_items').select('producto_id,proveedor,costo,stock,sku').range(0, 4999),
+    db.from('proveedor_items').select('producto_id,proveedor,proveedor_id,costo,stock,sku').range(0, 4999),
     ...[0,1,2].map(i => db.from('productos').select('id,nombre,precio,rubro_id,subrubro_id,estado,foto,destacado,promo,fb_clics,ref').order('fb_clics', { ascending:false }).order('id').range(i*1000, i*1000+999))
   ]);
   RUB = rs || []; SUB = ss || []; COSTO = Object.fromEntries((cs || []).map(c => [c.producto_id, c]));
@@ -618,16 +631,16 @@ async function cargarProductos(){
 }
 function filtrados(){
   const w = fold($('#pq').value.trim()).split(/\s+/).filter(Boolean), r = $('#pr').value, s = $('#pe').value, o = $('#po').value;
-  return PROD.filter(p => (!r || p.rubro_id === r) && (!s || p.estado === s) && (!o || (o === 'braja' ? /^braja:/.test(p.ref || '') : !/^braja:/.test(p.ref || ''))) && w.every(x => p.k.includes(x) || (COSTO[p.id]?.sku || '').toLowerCase() === x));
+  return PROD.filter(p => (!r || p.rubro_id === r) && (!s || p.estado === s) && (!o || (o === 'fb' ? !p.ref : (p.ref || '').startsWith(o + ':'))) && w.every(x => p.k.includes(x) || (COSTO[p.id]?.sku || '').toLowerCase() === x));
 }
 function pintarProductos(reset = true){
   if (reset) pShown = 50;
   const list = filtrados();
   $('#pInfo').textContent = `${list.length.toLocaleString('es-AR')} productos · los cambios se guardan solos`;
   $('#prods').innerHTML = list.slice(0, pShown).map(p => `<div class="pr" data-id="${p.id}">
-    <img src="${p.foto ? FOTO(p.foto) : ''}" alt="" loading="lazy">
-    <div class="nm"><input data-k="nombre" value="${esc(p.nombre)}" aria-label="Nombre"><select data-k="subrubro_id" aria-label="Categoría" class="cat">${SUBOPT.replace(`value="${p.subrubro_id}"`, `value="${p.subrubro_id}" selected`)}</select></div>
-    <div class="nm"><input class="num" data-k="precio" type="number" min="0" step="100" value="${p.precio}" aria-label="Precio">${COSTO[p.id] ? `<small class="costo">Costo Braja $${COSTO[p.id].costo.toLocaleString('es-AR')}${p.precio ? ` · ${p.precio >= COSTO[p.id].costo ? '+' : ''}${Math.round((p.precio / COSTO[p.id].costo - 1) * 100)}%` : ''}</small>` : ''}</div>
+    ${p.foto ? `<img src="${FOTO(p.foto)}" alt="" loading="lazy">` : '<span></span>'}
+    <div class="nm"><input data-k="nombre" value="${esc(p.nombre)}" aria-label="Nombre"><select data-k="subrubro_id" aria-label="Categoría" class="cat">${p.subrubro_id ? '' : '<option value="" disabled selected>Elegí la categoría</option>'}${SUBOPT.replace(`value="${p.subrubro_id}"`, `value="${p.subrubro_id}" selected`)}</select></div>
+    <div class="nm"><input class="num" data-k="precio" type="number" min="0" step="100" value="${p.precio}" aria-label="Precio">${COSTO[p.id]?.costo ? `<small class="costo">Costo ${esc(COSTO[p.id].proveedor.split(' ')[0])} $${COSTO[p.id].costo.toLocaleString('es-AR')}${p.precio ? ` · ${p.precio >= COSTO[p.id].costo ? '+' : ''}${Math.round((p.precio / COSTO[p.id].costo - 1) * 100)}%` : ''}</small>` : ''}${/^https:\/\//.test(COSTO[p.id]?.proveedor_id || '') ? `<small class="costo"><a href="${esc(COSTO[p.id].proveedor_id)}" target="_blank" rel="noopener noreferrer">Ver en el proveedor</a></small>` : ''}</div>
     <select data-k="estado" aria-label="Estado">${['disponible','agotado','oculto'].map(s => `<option ${s === p.estado ? 'selected' : ''} value="${s}">${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select>
     <label class="chk"><input type="checkbox" data-k="destacado" ${p.destacado ? 'checked' : ''}> Arriba</label>
     <input data-k="promo" value="${esc(p.promo || '')}" placeholder="Ej: −15%" aria-label="Etiqueta">
@@ -635,6 +648,74 @@ function pintarProductos(reset = true){
   </div>`).join('');
   $('#pMore').hidden = list.length <= pShown;
 }
+// ===== Lista de Inova ARG =====
+// Braja no entra por acá: sus ref usan otro id y se duplicarían
+// Pesos argentinos: "$ 9.800,00", "9.800" y "9800" son lo mismo
+const pesos = t => { let x = String(t || '').replace(/[^\d.,]/g, ''); if (/,\d{1,2}$/.test(x)) x = x.replace(/,\d{1,2}$/, ''); else if (/\.\d{2}$/.test(x)) x = x.replace(/\.\d{2}$/, ''); return +x.replace(/[.,]/g, '') || 0; };
+function leerTabla(txt){
+  txt = txt.replace(/^\uFEFF/, '');
+  const l1 = txt.split('\n')[0], sep = ['\t', ';', ','].find(c => l1.includes(c)) || '\t', filas = [[]];
+  let c = '', q = false;
+  for (let i = 0; i < txt.length; i++){
+    const ch = txt[i];
+    if (q){ if (ch === '"'){ if (txt[i+1] === '"'){ c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"' && !c) q = true;
+    else if (ch === sep){ filas.at(-1).push(c); c = ''; }
+    else if (ch === '\n'){ filas.at(-1).push(c); c = ''; filas.push([]); }
+    else if (ch !== '\r') c += ch;
+  }
+  filas.at(-1).push(c);
+  return filas.map(f => f.map(x => x.trim())).filter(f => f.some(Boolean));
+}
+let IMP = [];
+$('#iFile').onchange = async e => { const f = e.target.files[0]; if (f) $('#iTxt').value = await f.text(); };
+$('#iTxt').oninput = () => { IMP = []; $('#iOk').hidden = true; $('#iLista').innerHTML = ''; };
+$('#iVer').onclick = () => {
+  const m = $('#iMsg'); m.className = 'msg err'; $('#iOk').hidden = true; $('#iLista').innerHTML = ''; IMP = [];
+  const [tit, ...filas] = leerTabla($('#iTxt').value);
+  if (!tit || !filas.length){ m.textContent = 'Pegá la lista con la fila de títulos.'; return; }
+  const col = re => tit.findIndex(t => re.test(fold(t)));
+  const cN = [/^(producto|nombre|articulo)/, /^(descripcion|detalle)/].map(col).find(i => i >= 0) ?? -1;
+  const cP = col(/precio|costo|mayorista/), cS = col(/codigo|sku|^cod/), cK = col(/stock|cantidad/), cL = col(/link|url|enlace/);
+  if (cN < 0 || cP < 0){ m.textContent = 'No encuentro las columnas Producto y Precio en la primera fila.'; return; }
+  const prov = 'inova', vistos = new Set(); let malas = 0;
+  for (const f of filas){
+    const nombre = (f[cN] || '').slice(0, 160), costo = pesos(f[cP]), sku = f[cS] || null;
+    const clave = sku || fold(nombre).replace(/[^a-z0-9]+/g, '-'), ref = prov + ':' + clave;
+    if (!nombre || !costo || vistos.has(ref)){ malas++; continue; }
+    vistos.add(ref);
+    const link = /^https:\/\//.test(f[cL] || '') ? f[cL] : null, k = fold(nombre);
+    IMP.push({ ref, nombre, costo, sku, stock: cK >= 0 && /\d/.test(f[cK] || '') ? parseInt(f[cK].replace(/\D/g, ''), 10) : null, proveedor_id: link || clave,
+      ya: PROD.find(p => p.ref === ref), igual: PROD.find(p => p.ref !== ref && p.k === k) });
+  }
+  if (!IMP.length){ m.textContent = 'No quedó ningún producto con nombre y precio.'; return; }
+  const nuevos = IMP.filter(x => !x.ya).length;
+  m.className = 'msg'; m.textContent = `${nuevos} nuevos · ${IMP.length - nuevos} ya cargados (se actualiza el costo)${malas ? ` · ${malas} filas salteadas (sin nombre, sin precio o repetidas)` : ''}`;
+  $('#iLista').innerHTML = IMP.slice(0, 200).map(x => `<div><span>${esc(x.nombre)}</span><b class="num">${money(x.costo)}</b>${x.igual ? `<small>Ya vendés uno con el mismo nombre a ${money(x.igual.precio)}</small>` : ''}</div>`).join('') + (IMP.length > 200 ? `<div><span>y ${IMP.length - 200} más</span></div>` : '');
+  $('#iOk').textContent = `Cargar ${IMP.length} ocultos`; $('#iOk').hidden = false;
+};
+$('#iOk').onclick = async () => {
+  const m = $('#iMsg'), prov = 'inova', b = $('#iOk'); b.disabled = true; m.className = 'msg';
+  let hechos = 0;
+  try {
+    for (let i = 0; i < IMP.length; i += 200){
+      const lote = IMP.slice(i, i + 200), ids = {};
+      lote.forEach(x => { if (x.ya) ids[x.ref] = x.ya.id; });
+      const nuevos = lote.filter(x => !x.ya);
+      if (nuevos.length){   // precio sugerido: el doble del costo, igual que con Braja
+        const { data, error } = await db.from('productos').insert(nuevos.map(x => ({ nombre: x.nombre, precio: x.costo * 2, estado: 'oculto', ref: x.ref }))).select('id,ref');
+        if (error) throw error; data.forEach(d => ids[d.ref] = d.id);
+      }
+      const { error } = await db.from('proveedor_items').upsert(lote.map(x => ({ producto_id: ids[x.ref], proveedor: 'Inova ARG', proveedor_id: x.proveedor_id, sku: x.sku, costo: x.costo, stock: x.stock, nombre_original: x.nombre, actualizado: new Date().toISOString() })));
+      if (error) throw error;
+      hechos += lote.length; m.textContent = `Cargando… ${hechos} de ${IMP.length}`;
+    }
+    IMP = []; b.hidden = true; $('#iTxt').value = ''; $('#iLista').innerHTML = '';
+    $('#po').value = prov; $('#pe').value = ''; $('#pr').value = ''; $('#pq').value = ''; await cargarProductos();
+    m.textContent = `Listo: ${hechos} productos cargados, los nuevos quedaron ocultos.`;
+  } catch(err){ await cargarProductos(); IMP = []; b.hidden = true; m.className = 'msg err'; m.textContent = `Se cortó en ${hechos}: ${err.message}. Tocá “Revisar lista” y volvé a cargar: no se duplica.`; }
+  b.disabled = false;
+};
 let pT; $('#pq').addEventListener('input', () => { clearTimeout(pT); pT = setTimeout(pintarProductos, 200); });
 $('#pr').addEventListener('change', () => pintarProductos()); $('#po').addEventListener('change', () => pintarProductos()); $('#pe').addEventListener('change', () => pintarProductos());
 $('#pMore').onclick = () => { pShown += 50; pintarProductos(false); };
