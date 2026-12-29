@@ -848,7 +848,7 @@ const WA = '5493875495732'; // WhatsApp de Rocío
 // ===== Catálogo desde Supabase =====
 const SB = 'https://jmoedglbklovlvefnjph.supabase.co';
 const KEY = 'sb_publishable_S4kpRETWTyu-_AdTHacGtA_KhlvJX42'; // clave pública: solo lee el catálogo (RLS)
-const FOTO = f => `${SB}/storage/v1/object/public/productos/${encodeURIComponent(f)}`;
+const FOTO = f => !f ? 'data:,' : `${SB}/storage/v1/object/public/productos/${encodeURIComponent(f)}`;
 
 // ===== Estadísticas anónimas (sin datos personales): visitas, origen, búsquedas, productos agregados =====
 const STATS = location.hostname === 'estilomayorista.com' || location.hostname === 'www.estilomayorista.com';
@@ -888,7 +888,7 @@ function stat(evento, dato = null){
 stat('visita');
 let ultBusq = '';
 // Miniatura liviana (400 px, ~20 KB) para grillas; si falta, se usa la foto original
-const MINI = f => FOTO('m-' + f.replace(/\.[a-z0-9]+$/i, '') + '.jpg');
+const MINI = f => !f ? 'data:,' : FOTO('m-' + f.replace(/\.[a-z0-9]+$/i, '') + '.jpg');
 // Textos cortos para la grilla de rubros (el nombre viene de la base)
 const RD = {jugueteria:'Peluches, autitos, muñecas',bazar:'Vajilla, moldes, termos',lenceria:'Fajas, bodys, lencería',fiestas:'Globos, cumple, Navidad',libreria:'Escolar y sets de arte',belleza:'Uñas, pelo, cuidado',hogar:'Luces, orden, deco',herramientas:'Kits, llaves, jardín',tecnologia:'Cables, audio, soportes',mascotas:'Juguetes y accesorios',verano:'Pileta, camping, pesca',vehiculos:'Soportes y accesorios',limpieza:'Mopas, trampas, ropa',varios:'Un poco de todo'};
 let RUBROS = [], P = [], SUBS = [], AJ = {};
@@ -1841,7 +1841,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 drawCart();
 $('#grid').innerHTML = '<p class="loading">Cargando productos…</p>';
-cargar().then(() => { pintarRubros(); pintarPromo(); pintarAviso(); pintarDestacados(); favContar(); pintarVistos(); pintarCaja().then(pintarLila); render(); drawCart(); const v = new URLSearchParams(location.search).get('p'); if (v) verProducto(v); })
+cargar().then(() => { pintarRubros(); pintarPromo(); pintarAviso(); pintarDestacados(); favContar(); pintarVistos(); pintarCaja().then(pintarLila); render(); try { drawCart(); const v = new URLSearchParams(location.search).get('p'); if (v) verProducto(v); } catch(e){ console.error(e); } })   // si falla el pedido, el catálogo se ve igual
   .catch(() => { $('#grid').innerHTML = `<p class="loading">No pudimos cargar los productos. Recargá la página o escribile a Rocío por <a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>.</p>`; });
 </script>
 </body>
