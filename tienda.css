@@ -250,7 +250,7 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 .reyes{position:relative;grid-column:1/-1;min-height:460px;border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(#1b1150,#4a2f9c 58%,#a07ad0);display:flex;align-items:center}
 .reyes[hidden]{display:none}
 .vidriera.conreyes{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
-.rey-esc{position:absolute;inset:0;background:url(img/reyes.webp) center/cover no-repeat}.rey-esc.lista{background:none}
+.rey-esc{position:absolute;inset:0;background:url(img/reyes.webp?v=ab812416) center/cover no-repeat}.rey-esc.lista{background:none}
 .rey-esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rey-t{position:relative;z-index:1;width:min(43%,520px);padding:40px 0 40px 44px;pointer-events:none}.rey-t button{pointer-events:auto}
 .reyes h2{margin:0;font-size:clamp(2.1rem,3.7vw,3.5rem);font-weight:600;line-height:1;letter-spacing:-.04em;text-wrap:balance;color:#fff}
@@ -261,7 +261,7 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 @media(max-width:900px){
   .vidriera.conreyes{grid-template-columns:1fr;grid-template-rows:none}
   .reyes{display:block;min-height:0}.rey-t{width:auto;padding:28px 22px 0}
-  .rey-esc{position:relative;inset:auto;height:min(78vw,420px);margin-top:-10px;background-image:url(img/reyes-m.webp)}
+  .rey-esc{position:relative;inset:auto;height:min(116vw,560px);margin-top:-10px;background-image:url(img/reyes-m.webp?v=21379904)}
   .reyes{display:flex;flex-direction:column-reverse;align-items:stretch}
 }
 .rey-esc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(27 17 80/.62),rgb(27 17 80/.38) 32%,transparent 52%)}
@@ -403,3 +403,16 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 @media(max-width:1200px){.beb-t{width:min(40%,470px);padding:26px 0 0 28px}}
 @media(max-width:964px){.bebe{height:auto;aspect-ratio:358/680}.beb-t{width:auto;padding:24px 22px 0}#bebeEsc{background-image:url(img/bebe-m.webp?v=1ea73bee)}
   #bebeEsc .vp:is([data-v="2186"],[data-v="2271"],[data-v="1597"],[data-v="2709"],[data-v="184"],[data-v="2219"]) b{width:14px;height:14px;padding:0;font-size:0;line-height:0;border:3px solid #fff;background:#7d55f0}}
+
+/* Campamento */
+.camp{background:#17495d}#campEsc{background-image:url(img/camping.webp?v=073dd386)}
+.camp .btn{background:#ff8a2b;color:#2a1200}
+@media(max-width:964px){#campEsc{background-image:url(img/camping-m.webp?v=b7bc4cac)}}
+
+/* Fotos extra en la ficha */
+.vmas{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:8px}
+.vmas button{position:relative;width:58px;height:58px;padding:0;border:2px solid #fff;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 4px 14px -4px rgb(0 0 0/.45)}
+.vmas button[aria-pressed=true]{border-color:#7d55f0}.ficha .vfoto .vmas img{object-fit:cover}
+/* Precios en el banner de Reyes */
+#reyEsc{z-index:0}#reyEsc::after{z-index:0}#reyEsc .vp{z-index:1}#reyEsc .vp:hover,#reyEsc .vp:focus-visible{z-index:2}#reyEsc .vp b{background:#ffd34f;color:#231a00}
+@media(max-width:900px){#reyEsc .vp b{font-size:.7rem;padding:2px 7px}}

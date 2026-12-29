@@ -514,7 +514,7 @@
   .df .btn{font-size:1rem;padding:14px 20px}
   .row.tot b{font-size:1.9rem}
 </style>
-<link rel="stylesheet" href="tienda.css?v=7e7b684c">
+<link rel="stylesheet" href="tienda.css?v=ad915828">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -608,6 +608,9 @@
   <div class="rail" id="rail3"></div>
 </section>
 
+<section id="campamento" aria-label="Camping">
+  <div class="bebe camp" id="camp"><div class="esc3" id="campEsc"></div><div class="beb-t"><h2>Armá el campamento completo.</h2><p id="campTxt"></p><div class="rey-b"><button class="btn" id="campVer">Ver todo camping</button></div></div></div>
+</section>
 <section id="hasta">
   <div class="sh"><h2>Todo por menos de $10.000</h2><button class="lk" id="hastaTodo"></button><div class="arrows" data-rail="rail2"><button data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
   <div class="rail" id="rail2"></div>
@@ -1207,7 +1210,7 @@ async function mostrarCuatro(){
 let lila3 = null;
 async function pintarLila(){
   try {
-    const {crearLila} = await import('./vendor/caja3d.js?v=46e644fa');
+    const {crearLila} = await import('./vendor/caja3d.js?v=cfea928b');
     const l = crearLila($('#lila3'), {quieta:quieto.matches}); l.foto(); lila3 = l; $('#botFab').classList.add('con3d');
     $('#botFab').addEventListener('pointerenter', l.saludar);
   } catch(e){}
@@ -1218,7 +1221,7 @@ async function pintarCaja(){
   if (cajaL.length < 4) return;
   cajaOcupada = true;
   try {
-    const {crearCaja} = await import('./vendor/caja3d.js?v=46e644fa');
+    const {crearCaja} = await import('./vendor/caja3d.js?v=cfea928b');
     caja3 = await crearCaja($('#tela'), {quieta:quieto.matches}); caja3.ver(cajaVista);
     $('#tela').classList.add('lista'); $('#cajaBtn').hidden = false;
     await mostrarCuatro(); precargar(4); caja3.calentar(cajaL.map(p => p.id));
@@ -1261,6 +1264,7 @@ const fotosDe = (r, s, n) => P.filter(p => (!r || p.r === r) && (!s || p.s === s
 // Banner de Reyes: del 26/12 al 6/1, salvo que en el panel haya otra promo activa. Después vuelve solo el banner común.
 const DIAS_REYES = HOY >= 1226 ? 1231 - HOY + 6 : HOY <= 106 ? 106 - HOY : null;
 let reyesListo = false;
+const EN_REYES = [181, 2032, 302, 422, 146, 301, 87, 540, 4, 200, 187];   // juguetes con precio en la escena; si uno se agota, queda sin precio
 function pintarReyes(si){
   $('#reyes').hidden = !si; $('.vidriera').classList.toggle('conreyes', si);
   if (!si) return;
@@ -1271,8 +1275,9 @@ function pintarReyes(si){
   const ob = new IntersectionObserver(async ([e]) => {          // la escena 3D se arma recién cuando está por verse
     if (!e.isIntersecting) return; ob.disconnect();
     try {
-      const {crearReyes} = await import('./vendor/caja3d.js?v=46e644fa'), y = crearReyes($('#reyEsc'), {quieta:quieto.matches});
-      $('#reyEsc').classList.add('lista');
+      const {crearReyes} = await import('./vendor/caja3d.js?v=cfea928b'), y = crearReyes($('#reyEsc'), {quieta:quieto.matches});
+      $('#reyEsc').insertAdjacentHTML('beforeend', EN_REYES.map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean).map(p => `<button class="vp" data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><b class="num"><span>${esc(p.n)}</span>${money(p.p)}</b></button>`).join(''));
+      y.seguir([...$('#reyEsc').querySelectorAll('.vp')].map(el => ({id:+el.dataset.v, el}))); $('#reyEsc').classList.add('lista');
       if (matchMedia('(pointer:fine)').matches && !quieto.matches) $('#reyes').addEventListener('pointermove', e => { const c = $('#reyes').getBoundingClientRect(); y.mouse((e.clientX - c.left) / c.width * 2 - 1, (e.clientY - c.top) / c.height * 2 - 1); }, {passive:true});
       $('#reyEsc').addEventListener('click', y.saltar);
     } catch(e){}
@@ -1288,7 +1293,7 @@ function montar(caja, cual, ids = [], alListo){
   const ob = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return; ob.disconnect();
     try {
-      const m = await import('./vendor/caja3d.js?v=46e644fa'); await (cola = cola.then(libre)); const y = await m[cual](el, {quieta:quieto.matches});
+      const m = await import('./vendor/caja3d.js?v=cfea928b'); await (cola = cola.then(libre)); const y = await m[cual](el, {quieta:quieto.matches});
       el.insertAdjacentHTML('beforeend', ids.map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean).map(p => `<button class="vp" data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><b class="num"><span>${esc(p.n)}</span>${money(p.p)}</b></button>`).join(''));
       y.seguir([...el.querySelectorAll('.vp')].map(b => ({id:+b.dataset.v, el:b}))); el.classList.add('lista');
       const marco = el.parentElement; if (conMouse) marco.addEventListener('pointermove', e => { const c = marco.getBoundingClientRect(); y.mouse((e.clientX - c.left) / c.width * 2 - 1, (e.clientY - c.top) / c.height * 2 - 1); }, {passive:true});
@@ -1308,11 +1313,17 @@ function pintarBebe(){
     b.onclick = () => { luz = !luz; y.luz(luz); $('#bebe').classList.toggle('dia', luz); b.textContent = luz ? 'Apagar la luz' : 'Prender la luz'; };
   });
 }
+// Campamento: gazebo con las sillas y la lámpara adentro, carpa, chulengo y anafe
+function pintarCamping(){
+  const s = SUBS.find(x => x.id === 'camping-sub'); $('#campamento').hidden = !s; if (!s) return;
+  $('#campTxt').textContent = 'Carpas, gazebos, sillas y anafes' + desde(p => p.s === 'camping-sub') + '.'; $('#campVer').onclick = () => irA({cats:[s.r], sub:'camping-sub'});
+  montar('#campEsc', 'crearCamping', [2810, 2611, 2842, 2508, 2279, 2921]);
+}
 const desde = f => { const m = Math.min(...P.filter(p => f(p) && !p.ag && p.p > 0).map(p => p.p)); return isFinite(m) ? ', desde ' + money(m) : ''; };
 function pintarEscenas(arriba){                                // sin fecha especial, mates y cocina pasan a ser los banners de arriba
   $('#matesTxt').textContent = 'Termos, mates y botellas' + desde(p => p.r === 'termos') + '.'; $('#cocinaTxt').textContent = 'Ollas, vasos y utensilios' + desde(p => p.r === 'bazar') + '.';
   if (arriba) $('.vidriera').prepend($('#mates'), $('#cocina')); $('#duo').hidden = arriba;
-  pintarBebe(); montar('#localEsc', 'crearLocal'); montar('#matesEsc', 'crearMates', [1438, 1426, 1362, 744, 1428, 414]); montar('#cocinaEsc', 'crearCocina', [1350, 1363, 1368, 914, 909, 103, 1346, 968]);
+  pintarBebe(); pintarCamping(); montar('#localEsc', 'crearLocal'); montar('#matesEsc', 'crearMates', [1438, 1426, 1362, 744, 1428, 414]); montar('#cocinaEsc', 'crearCocina', [1350, 1363, 1368, 914, 909, 103, 1346, 968]);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) irA({cats:[b.dataset.ir], sub:null}); });
 // Banner de verano: la playa en 3D con productos reales, cada uno con su precio
@@ -1327,7 +1338,7 @@ function pintarVerano(si, principal){
   const ob = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return; ob.disconnect();
     try {
-      const {crearVerano} = await import('./vendor/caja3d.js?v=46e644fa'), y = crearVerano($('#verEsc'), {quieta:quieto.matches});
+      const {crearVerano} = await import('./vendor/caja3d.js?v=cfea928b'), y = crearVerano($('#verEsc'), {quieta:quieto.matches});
       const ps = EN_PLAYA.map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean);   // si algo se agota, queda en la escena pero sin precio
       $('#verEsc').insertAdjacentHTML('beforeend', ps.map(p => `<button class="vp" data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><b class="num"><span>${esc(p.n)}</span>${money(p.p)}</b></button>`).join(''));
       y.seguir([...$('#verEsc').querySelectorAll('.vp')].map(el => ({id:+el.dataset.v, el}))); $('#verEsc').classList.add('lista');
@@ -1367,9 +1378,13 @@ const vTotal = () => { const i = $('#vIn .step input'), b = $('#vTot'); if (i &&
 $('#vmodal').addEventListener('input', vTotal);
 $('#vmodal').addEventListener('click', e => {
   if (e.target.closest('.step')) setTimeout(vTotal);
+  const o = e.target.closest('[data-otra]'); if (o){ const v = o.closest('.vfoto'); v.classList.remove('cerca'); v.querySelectorAll('.nit,.fondo').forEach(i => i.src = o.dataset.otra); v.querySelectorAll('[data-otra]').forEach(b => b.setAttribute('aria-pressed', b === o)); return; }
   const f = e.target.closest('.vfoto'); if (f){ const c = f.getBoundingClientRect(), i = f.querySelector('.nit'); if (i){ i.style.transformOrigin = `${(e.clientX - c.left) / c.width * 100}% ${(e.clientY - c.top) / c.height * 100}%`; f.classList.toggle('cerca'); } }
   const s = e.target.closest('[data-suma]'); if (s){ const p = P.find(x => x.id == s.dataset.suma); if (!p) return; if (p.t.length){ verProducto(p.id); return; } cart[p.id] = (cart[p.id] || 0) + 1; save(); stat('agregar', p.id); s.classList.add('ok'); s.textContent = '✓'; s.setAttribute('aria-label', 'Agregado'); agregado(null, s.parentElement.querySelector('img')); setTimeout(() => { s.classList.remove('ok'); s.textContent = '+'; s.setAttribute('aria-label', 'Agregar ' + p.n); }, 1300); }
 });
+
+// Segunda foto de algunos productos (número: archivos en img/)
+const MAS_FOTOS = {2921:['img/chulengo-parrilla.jpg']};
 
 // Ficha de producto, con link propio para compartir (?p=número)
 let vFoco = null;
@@ -1379,7 +1394,7 @@ function verProducto(id){
   VIS = [p.id, ...VIS.filter(x => x !== p.id)].slice(0, 15); anotar('em-vistos', VIS);
   const u = new URL(location); u.searchParams.set('p', p.id); u.hash = ''; history.replaceState(null, '', u);
   const [tit, sug] = p.ag ? ['También te puede gustar', sugeridos(p)[1]] : sugeridos(p), dato = (i, b, t) => `<li>${ico(i)}<span><b>${b}</b>${t}</span></li>`, wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-  $('#vIn').innerHTML = `<article class="card ficha${p.ag ? ' sold' : ''}"><div class="pic vfoto">${p.foto ? `<img class="fondo" src="${MINI(p.foto)}" alt="" aria-hidden="true" onerror="this.remove()"><img class="nit" src="${FOTO(p.foto)}" alt="${esc(p.n)}" onerror="sinFoto(this)">` : PH}</div>${favBoton(p)}<div class="cb">
+  $('#vIn').innerHTML = `<article class="card ficha${p.ag ? ' sold' : ''}"><div class="pic vfoto">${p.foto ? `<img class="fondo" src="${MINI(p.foto)}" alt="" aria-hidden="true" onerror="this.remove()"><img class="nit" src="${FOTO(p.foto)}" alt="${esc(p.n)}" onerror="sinFoto(this)">` : PH}${p.foto && MAS_FOTOS[p.id] ? `<div class="vmas">${[FOTO(p.foto), ...MAS_FOTOS[p.id]].map((f, i) => `<button type="button" data-otra="${f}" aria-label="Ver foto ${i + 1}" aria-pressed="${!i}"><img src="${f}" alt=""></button>`).join('')}</div>` : ''}</div>${favBoton(p)}<div class="cb">
     <button class="cat lk" data-cat="${p.r}" data-sub="${p.s || ''}">${esc(catDe(p))}</button><h3 id="vT">${esc(p.n)}</h3><div class="price"><b class="num">${money(p.p)}</b><span>por unidad</span></div>
     ${p.ag ? '<p class="soldtxt">Sin stock por ahora. Consultale a Rocío si vuelve.</p>' : `${p.t.length ? `<div class="talles" role="group" aria-label="Talle"><span class="tl">Elegí tu talle</span>${p.t.map(t => `<button type="button" data-talle="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>` : ''}<div class="add"><div class="step"><button data-d="-1" aria-label="Restar">−</button><input class="num" type="number" min="1" value="1" aria-label="Cantidad"><button data-d="1" aria-label="Sumar">+</button></div><button class="btn go" data-id="${p.id}"><span>Agregar</span><b class="num" id="vTot" data-p="${p.p}">${money(p.p)}</b></button></div>`}
     <ul class="vdat">${dato('truck', 'Salta y Córdoba Capital', 'Uber Moto en menos de 24 hs, según la demanda')}${dato('box', 'Todo el país', 'Andreani o encomienda, con el envío pago por adelantado')}${dato('pin', 'Retiro sin costo', 'Salta, Ituzaingó 1245, o Córdoba, Av. Duarte Quirós 609')}${dato('card', 'Pagás después de confirmar', 'Rocío revisa el stock y te escribe por WhatsApp')}</ul>
