@@ -274,7 +274,7 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 .vidriera.converano{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto}
 .vidriera.converano:not(.conreyes) .v1{grid-row:auto;grid-column:1/-1}
 .vidriera.veranomain{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.veranomain .verano{grid-column:1/-1;min-height:470px}
-.ver-esc{position:absolute;inset:0;background:url(img/verano.webp) center/cover no-repeat}.ver-esc.lista{background:none}
+.ver-esc{position:absolute;inset:0;background:url(img/verano.webp?v=f6011bb6) center/cover no-repeat}.ver-esc.lista{background:none}
 .ver-esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ver-t{position:relative;z-index:1;width:min(40%,460px);padding:38px 0 0 40px;pointer-events:none}.ver-t button{pointer-events:auto}
 .verano h2{margin:0;font-size:clamp(2rem,3vw,2.7rem);font-weight:600;line-height:1;letter-spacing:-.04em;text-wrap:balance;color:#06283d}.veranomain .verano h2{font-size:clamp(2.1rem,3.7vw,3.5rem)}
@@ -287,7 +287,7 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 @media(max-width:900px){
   .vidriera.converano,.vidriera.veranomain{grid-template-columns:1fr;grid-template-rows:none}
   .verano,.veranomain .verano{flex-direction:column-reverse;align-items:stretch;min-height:0}
-  .ver-t{width:auto;padding:28px 22px 0}.ver-esc{position:relative;inset:auto;height:min(82vw,430px);margin-top:-6px;background-image:url(img/verano-m.webp)}
+  .ver-t{width:auto;padding:28px 22px 0}.ver-esc{position:relative;inset:auto;height:min(82vw,430px);margin-top:-6px;background-image:url(img/verano-m.webp?v=5fce9202)}
   .verano{background:linear-gradient(#4fbff0,#c9f1fb 70%)}.vp b{font-size:.74rem;padding:2px 8px}
 }
 .esc3{position:absolute;inset:0;display:block;background:center/cover no-repeat}.esc3.lista{background-image:none!important}
@@ -389,3 +389,4 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 .ficha>.fav{top:26px;right:auto;left:26px}
 @media(max-width:640px){.fav{top:10px;right:10px}.ficha>.fav{top:14px;left:14px}.barR{gap:8px}}
 @media(max-width:1100px){body:has(.sug:not([hidden])) :is(.botfab,.bothi,.tabbar){visibility:hidden}}
+@media(max-width:900px){.vp[data-v="868"]{display:none}}
