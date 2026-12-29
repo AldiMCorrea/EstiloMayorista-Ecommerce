@@ -514,7 +514,7 @@
   .df .btn{font-size:1rem;padding:14px 20px}
   .row.tot b{font-size:1.9rem}
 </style>
-<link rel="stylesheet" href="tienda.css?v=aa6bf13a">
+<link rel="stylesheet" href="tienda.css?v=8b8575b3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -586,6 +586,12 @@
   <a class="vt v3" id="waVid" href="#revender"><span class="esc3" id="localEsc"></span><span class="vtx"><strong>¿Tenés un negocio?</strong><span>Pedí la lista con precios por cantidad.</span><em>Escribirle a Rocío</em></span></a>
 </section>
 
+<section id="juguetes" aria-label="Juguetes virales" hidden>
+  <div class="jv"><div class="sh"><h2>Juguetes virales</h2><div class="arrows" data-rail="rail5"><button data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button data-dir="1" aria-label="Siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+    <p class="jvp">Los que todos los chicos piden, elegidos uno por uno.</p>
+    <div class="rail" id="rail5"></div>
+    <div class="jvb"><button class="btn" id="jvTodo"></button><button data-jv="0,10000">Hasta $10.000</button><button data-jv="10001,20000">De $10.000 a $20.000</button><button data-jv="20001,">Más de $20.000</button></div></div>
+</section>
 <section id="rubros">
   <div class="sh"><h2>Un poco de todo, en un solo pedido.</h2><p class="lead">Elegí de cualquier rubro: armás un único pedido y lo recibís junto.</p></div>
   <div class="rubros" id="rubrosGrid"></div>
@@ -1050,14 +1056,14 @@ function recomendar(list){
 }
 
 // Estado del catálogo
-const F = {cats:[], sub:null, disp:false, min:null, max:null, fav:false};
+const F = {cats:[], sub:null, disp:false, min:null, max:null, fav:false, jv:false};
 // Favoritos y vistos hace poco: quedan solo en el navegador de cada persona
 const leer = k => { try { const l = JSON.parse(localStorage.getItem(k)); return Array.isArray(l) ? l.filter(Number.isInteger) : []; } catch(e){ return []; } };
 const anotar = (k, l) => { try { localStorage.setItem(k, JSON.stringify(l)); } catch(e){} };
 let FAV = leer('em-fav'), VIS = leer('em-vistos');
 function favContar(){ const n = P.filter(p => FAV.includes(p.id)).length; $('#favN').hidden = !n; $('#favN').textContent = n; $('#openFav').setAttribute('aria-label', n ? `Ver favoritos (${n})` : 'Ver favoritos'); }
 function favCambiar(id){
-  const esta = FAV.includes(id); FAV = esta ? FAV.filter(x => x !== id) : [id, ...FAV].slice(0, 300); anotar('em-fav', FAV); favContar();
+  const esta = FAV.includes(id); FAV = esta ? FAV.filter(x => x !== id) : [id, ...FAV].slice(0, 1000); anotar('em-fav', FAV); favContar();
   document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.setAttribute('aria-pressed', !esta));
   if (F.fav) render(false);
 }
@@ -1066,14 +1072,16 @@ function pintarVistos(){
   $('#vistos').hidden = l.length < 2; $('#rail4').innerHTML = l.map(tarjeta).join('');
   const salto = c.getBoundingClientRect().top - antes; if (salto && antes < innerHeight) scrollBy({top:salto, behavior:'instant'});   // que no se mueva lo que se está mirando
 }
+// Juguetes virales: los eligieron Aldi y su sobrina. Para sumar o sacar uno, cambiar los números (los ocultos no se muestran)
+const JUG_VIRALES = new Set([1821,1816,1817,1807,1802,1795,1794,1791,1789,1786,1788,1783,1782,1780,1768,1761,1757,1280,1278,1279,1274,1275,1273,1267,1260,1256,1254,1242,1241,1206,176,197,131,31,18,657,166,40,541,161,15,211,318,301,110,266,486,533,485,268,207,151,48,148,168,189,360,93,188,192,109,29,172,133,7,299,37,27,90,186,21,41,185,2,32,164,149,68,12,146,465,4,30,200,196,187,23,177,8,1284,1281,1253,2269,2270,2273,2267,2268,1252,1920,2266,2274,1263,2264,2272,2275,1776,2265,1787,2271,2219,2276,897,2160,2181,2152,2188,2227,2277,2183,1824,2186,1243,2162,2226,1931,1257,2807,1887,2171,2167,2166,1963,2221,2223,2262,1848,2197,2198,2242,2228,2215,2159,2165,2195,2164,1847,673,1268,2910,2829,2260,2363,2817,2259,2255,2250,2251,2252,2253,2247,2245,2244,2246,2241,2243,2240,2239,2237,2235,2224,2230,2225,2218,2220,2214,2209,2210,2208,2207,2201,2199,2200,2196,2194,2192,2191,2190,2182,2189,2187,2185,2184,2176,2177,2174,2175,2170,2172,2169,2163,1953,1983,1985,1988,1987,1932,1952,1947,1937,1924,1915,1910,1858,1862,1853,1820,1825,1815,1781,1803,1779,1762,1271,1269,1123,1255,1238,1195,868,947,942,840,532,344,191,169,49,1843,39,1919,1918,693,1922,845,1001,857,852,260,431,235,182,51,91,50,22,1270,25,1840,904,1989,1845,906,1997,1830,1968,1921,1923,1773,1894,1766,1778,946,941,835,528,505,94,1248,1939,1265,1769,1244,1929,1797,1822,1800,1946,1861,1860,1801,1771,1799,1755,1938,1239,871,869,356,531,38,45,165,14,13,1777,1891,1262,1272,1941,1246,1249,1796,443,534,1951,1879,113,1772,1259,1999,1871,1995,1955,1810,1770,1784,1759,1264,1245,1850,1888,1886,846,970,543,513,1996,134,145,1994,1993,1991,1990,1986,1979,1982,1984,1981,1972,1966,1964,1965,1962,1958,1959,1956,1948,1944,1945,1930,1928,1927,1925,1907,1905,1893,1900,1899,1895,1885,1892,1890,1882,1877,1874,1863,1865,1854,1855,1856,1823,1846,1827,1826]);
 let per = 24, shown = 24;
 function irA(cambios){
-  Object.assign(F, {disp:false, min:null, max:null, fav:false}, cambios); megaClose(); $('#q').value = '';
+  Object.assign(F, {disp:false, min:null, max:null, fav:false, jv:false}, cambios); megaClose(); $('#q').value = '';
   render(); $('#catalogo').scrollIntoView({block:'start'});
 }
 function filtrar(f = F){
   const words = palabras($('#q').value);
-  return P.filter(p => (!f.fav || FAV.includes(p.id)) && (!f.cats.length || f.cats.includes(p.r)) && (!f.sub || p.s === f.sub) && (!f.disp || !p.ag)
+  return P.filter(p => (!f.fav || FAV.includes(p.id)) && (!f.jv || JUG_VIRALES.has(p.id)) && (!f.cats.length || f.cats.includes(p.r)) && (!f.sub || p.s === f.sub) && (!f.disp || !p.ag)
     && (f.min == null || p.p >= f.min) && (f.max == null || p.p <= f.max)
     && words.every(w => tiene(p, w)));
 }
@@ -1095,7 +1103,7 @@ function render(reset = true){
   $('#found').textContent = `${list.length.toLocaleString('es-AR')} ${list.length === 1 ? 'producto encontrado' : 'productos encontrados'}`;
   // Título y subcategorías de la categoría elegida
   const una = F.cats.length === 1 ? rub(F.cats[0]) : null;
-  $('#catTitle').textContent = una ? una.n + (F.sub ? ' · ' + sub(F.sub).n : '') : F.fav ? 'Tus favoritos' : 'Todos los productos';
+  $('#catTitle').textContent = una ? una.n + (F.sub ? ' · ' + sub(F.sub).n : '') : F.fav ? 'Tus favoritos' : F.jv ? 'Juguetes virales' : 'Todos los productos';
   const cs = una ? filtrar({...F, sub:null}).reduce((m,p) => (m[p.s] = (m[p.s] || 0) + 1, m), {}) : {};
   $('#subs').innerHTML = una ? `<button class="${F.sub ? '' : 'on'}" data-s="">Todo<span class="n">${Object.values(cs).reduce((a,b) => a+b, 0)}</span></button>` +
     SUBS.filter(x => x.r === una.id && (cs[x.id] || F.sub === x.id)).map(x => `<button class="${F.sub === x.id ? 'on' : ''}" data-s="${x.id}">${esc(x.n)}<span class="n">${cs[x.id] || 0}</span></button>`).join('') : '';
@@ -1104,6 +1112,7 @@ function render(reset = true){
   if (F.cats.length > 1) F.cats.forEach(c => act.push(`<button data-rm="cat:${c}">${esc(rub(c).n)}</button>`));
   if (F.cats.length === 1) act.push(`<button data-rm="cats">${esc(rub(F.cats[0]).n)}</button>`);
   if (F.fav) act.push('<button data-rm="fav">Favoritos</button>');
+  if (F.jv) act.push('<button data-rm="jv">Juguetes virales</button>');
   if (F.disp) act.push('<button data-rm="disp">Solo disponibles</button>');
   if (F.min != null || F.max != null) act.push(`<button data-rm="precio">${F.min != null ? 'Desde ' + money(F.min) : ''}${F.min != null && F.max != null ? ' · ' : ''}${F.max != null ? 'Hasta ' + money(F.max) : ''}</button>`);
   $('#act').innerHTML = act.join('');
@@ -1118,6 +1127,7 @@ $('#act').addEventListener('click', e => {
   else if (k.startsWith('cat:')){ F.cats = F.cats.filter(c => c !== k.slice(4)); F.sub = null; }
   else if (k === 'disp') F.disp = false;
   else if (k === 'fav') F.fav = false;
+  else if (k === 'jv') F.jv = false;
   else if (k === 'precio'){ F.min = F.max = null; }
   render();
 });
@@ -1163,7 +1173,7 @@ $('#fmodal').addEventListener('input', e => {
     FD[e.target.id === 'fMin' ? 'min' : 'max'] = v; filtrosPintar();
   }
 });
-$('#fClear').onclick = () => { FD = {cats:[], sub:null, disp:false, min:null, max:null, fav:false}; $('#fMin').value = $('#fMax').value = ''; $('#fDisp').checked = false; filtrosPintar(); };
+$('#fClear').onclick = () => { FD = {cats:[], sub:null, disp:false, min:null, max:null, fav:false, jv:false}; $('#fMin').value = $('#fMax').value = ''; $('#fDisp').checked = false; filtrosPintar(); };
 $('#fApply').onclick = () => { Object.assign(F, FD); filtrosCerrar(); render(); $('#catalogo').scrollIntoView({block:'start'}); };
 
 // Lo más visto: los que Rocío marca "Arriba" y después los más vistos. El primero va en grande.
@@ -1173,15 +1183,18 @@ function pintarDestacados(){
   const d = [...hay].sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics)).slice(0, 13), e = d.shift();
   if (e){ $('#estrella').dataset.v = e.id; $('#estrella').innerHTML = `${foto(e.foto, '')}<span><strong>${esc(e.n)}</strong><b class="num">${money(e.p)}</b><em>Ver producto</em></span>`; }
   $('#rail').innerHTML = d.map(tarjeta).join('');
+  const jv = P.filter(p => JUG_VIRALES.has(p.id) && !p.ag), dia = Math.floor(Date.now() / 864e5), azar = p => (p.id * 7919 + dia * 104729) * 48271 % 65537, jv15 = jv.filter(p => p.foto).sort((a, b) => azar(a) - azar(b)).slice(0, 15);   // cada día, otros 15 mezclados
+  $('#juguetes').hidden = jv.length < 4; $('#rail5').innerHTML = jv15.map(tarjeta).join(''); $('#jvTodo').textContent = `Ver los ${jv.length}`;
   const vir = P.filter(p => p.s === 'virales' && !p.ag);
   $('#virales').hidden = vir.length < 4;
-  const v3 = vir.filter(p => p.foto && p.id !== e?.id).sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics)).slice(0, 15);
+  const v3 = vir.filter(p => p.foto && p.id !== e?.id && !JUG_VIRALES.has(p.id)).sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics)).slice(0, 15);
   $('#rail3').innerHTML = v3.map(tarjeta).join('');
   $('#viralTodo').textContent = `Ver los ${vir.length}`;
   const ya = new Set([...d, ...v3].map(p => p.id)), bar = P.filter(p => !p.ag && p.p < 10000);
   $('#rail2').innerHTML = bar.filter(p => vale(p) && !ya.has(p.id)).sort((a,b) => b.clics - a.clics).slice(0, 15).map(tarjeta).join('');
   $('#hastaTodo').textContent = `Ver los ${bar.length.toLocaleString('es-AR')}`;
 }
+$('#juguetes').addEventListener('click', e => { const b = e.target.closest('#jvTodo,[data-jv]'); if (!b) return; const [a, z] = (b.dataset.jv || ',').split(','); irA({cats:[], sub:null, jv:true, disp:true, min:+a || null, max:+z || null}); });
 $('#viralTodo').onclick = () => irA({cats:['jugueteria'], sub:'virales', disp:true});
 $('#hastaTodo').onclick = () => irA({cats:[], sub:null, disp:true, max:9999});
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1521,7 +1534,7 @@ function sugPintar(){
     + (r.length ? op('data-st="1"', r.length === 1 ? 'Ver el resultado' : `Ver los ${r.length.toLocaleString('es-AR')} resultados`, 'st') : op('data-sl="1"', `No encontramos “${esc(q)}”. <u>Preguntale a Lila</u>`, 'st'));
   sugI = -1; $('#q').removeAttribute('aria-activedescendant'); $('#sug').hidden = false; $('#q').setAttribute('aria-expanded', 'true');
 }
-function sugVerTodo(){ clearTimeout(qT); sugCerrar(); Object.assign(F, {cats:[], sub:null, disp:false, min:null, max:null, fav:false}); render(); $('#q').blur(); $('#catalogo').scrollIntoView({block:'start'}); }
+function sugVerTodo(){ clearTimeout(qT); sugCerrar(); Object.assign(F, {cats:[], sub:null, disp:false, min:null, max:null, fav:false, jv:false}); render(); $('#q').blur(); $('#catalogo').scrollIntoView({block:'start'}); }
 $('#sug').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') e.preventDefault(); });
 $('#sug').addEventListener('click', e => {
   const o = e.target.closest('[role="option"]'); if (!o) return;
@@ -1777,7 +1790,7 @@ function botAbrir(){
   if (!botIniciado){ botIniciado = true; bDice('¡Hola! Soy <b>Lila</b> 👋, la asistente de compra de Estilo Mayorista. Te ayudo a encontrar productos, contarte cómo comprar o conectarte con Rocío.', () => setTimeout(bOpciones, 350)); }
   if (innerWidth > 1100) setTimeout(() => $('#bTxt').focus(), 300);
 }
-function irATexto(){ Object.assign(F, {cats:[], sub:null, disp:false, min:null, max:null, fav:false}); render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); }
+function irATexto(){ Object.assign(F, {cats:[], sub:null, disp:false, min:null, max:null, fav:false, jv:false}); render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); }
 function botCerrar(){ $('#botP').hidden = true; }
 $('#botFab').onclick = e => {
   if (!$('#botP').hidden) return botCerrar();
@@ -1791,7 +1804,7 @@ $('#bMsgs').addEventListener('click', e => {
   if (a){ const id = a.dataset.badd; cart[id] = (cart[id] || 0) + 1; save(); stat('agregar', id); a.textContent = '¡Listo!'; a.classList.add('ok'); agregado(null, a.closest('.bprod').querySelector('img, .ph')); setTimeout(() => { a.textContent = 'Agregar'; a.classList.remove('ok'); }, 1300); return; }
   const bt = e.target.closest('[data-btalle]');
   if (bt){ const p = P.find(x => x.id == bt.dataset.btalle); $('#q').value = p.n; irATexto(); return; }
-  const v = e.target.closest('[data-bver]'); if (v){ $('#q').value = v.dataset.bver; F.cats = []; F.sub = null; F.fav = false; render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); return; }
+  const v = e.target.closest('[data-bver]'); if (v){ $('#q').value = v.dataset.bver; F.cats = []; F.sub = null; F.fav = F.jv = false; render(); botCerrar(); $('#catalogo').scrollIntoView({block:'start'}); return; }
   if (e.target.closest('[data-bclose]')) botCerrar();
 });
 // Lila siempre tiene algo para decir, según lo que se está mirando. [frase, respuesta que abre al tocarla]
@@ -1800,6 +1813,7 @@ const DICE = {
   vidriera:[...(DIAS_REYES > 1 ? [[`Faltan ${DIAS_REYES} días para Reyes 👑`]] : []), ['¿Buscás un regalo? Te ayudo 🎁', 'buscar'], ['Mirá las promos de hoy ✨']],
   rubros:[['Mezclá rubros en un solo pedido 📦', 'como'], ['¿No sabés en qué rubro está? Preguntame', 'buscar']],
   destacados:[['Esto es lo más visto 🔥'], ['Tocá la foto para ver los detalles 👀']],
+  juguetes:[['Estos son los que piden todos los chicos 🧸'], ['¿Buscás un regalo? Te ayudo 🎁', 'buscar']],
   virales:[['Estos son los que se ven en redes 📱'], ['¿Buscás uno que viste en un video?', 'buscar']],
   hasta:[['Todo esto, por menos de $10.000 💜'], ['Ideal para sumar al pedido 😉']],
   catalogo:[['Decime qué buscás y te lo encuentro 🔎', 'buscar'], ['Usá los filtros para ir más rápido 😉']],

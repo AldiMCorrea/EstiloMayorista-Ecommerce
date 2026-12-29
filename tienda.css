@@ -416,3 +416,11 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 /* Precios en el banner de Reyes */
 #reyEsc{z-index:0}#reyEsc::after{z-index:0}#reyEsc .vp{z-index:1}#reyEsc .vp:hover,#reyEsc .vp:focus-visible{z-index:2}#reyEsc .vp b{background:#ffd34f;color:#231a00}
 @media(max-width:900px){#reyEsc .vp b{font-size:.7rem;padding:2px 7px}}
+
+/* Juguetes virales */
+.jv{padding:clamp(22px,3vw,40px);border-radius:22px;background:#ffd94a;overflow:hidden}
+.jv .card{color:var(--ink)}
+.jv .sh{margin:0}.jv .sh h2{color:#231a00;font-size:clamp(2rem,3.4vw,3.1rem)}.jv .arrows button{background:#231a00;color:#ffd94a}
+.jvp{margin:8px 0 20px;font-size:1.1rem;color:#4a3a05}
+.jvb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.jvb .btn{flex:none;background:#231a00;color:#fff;box-shadow:none}
+.jvb button:not(.btn){min-height:48px;padding:0 18px;border:0;border-radius:99px;font:inherit;font-weight:600;background:#fff;color:#231a00;cursor:pointer}.jvb button:not(.btn):hover{background:#fff3c4}
