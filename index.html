@@ -1245,8 +1245,8 @@ async function mostrarCuatro(){
 let lila3 = null;
 async function pintarLila(){
   try {
-    const {crearLila} = await import('./vendor/caja3d.js?v=d9fd946c');
-    const l = crearLila($('#lila3'), {quieta:quieto.matches}); l.foto(); lila3 = l; $('#botFab').classList.add('con3d');
+    const {crearLila} = await import('./vendor/caja3d.js?v=a254f4d3');
+    const l = await crearLila($('#lila3'), {quieta:quieto.matches}); l.foto(); lila3 = l; $('#botFab').classList.add('con3d');
     $('#botFab').addEventListener('pointerenter', l.saludar);
   } catch(e){}
 }
@@ -1256,7 +1256,7 @@ async function pintarCaja(){
   if (cajaL.length < 4) return;
   cajaOcupada = true;
   try {
-    const {crearCaja} = await import('./vendor/caja3d.js?v=d9fd946c');
+    const {crearCaja} = await import('./vendor/caja3d.js?v=a254f4d3');
     caja3 = await crearCaja($('#tela'), {quieta:quieto.matches}); caja3.ver(cajaVista);
     $('#tela').classList.add('lista'); $('#cajaBtn').hidden = false;
     await mostrarCuatro(); precargar(4); caja3.calentar(cajaL.map(p => p.id));
@@ -1310,7 +1310,7 @@ function pintarReyes(si){
   const ob = new IntersectionObserver(async ([e]) => {          // la escena 3D se arma recién cuando está por verse
     if (!e.isIntersecting) return; ob.disconnect();
     try {
-      const {crearReyes} = await import('./vendor/caja3d.js?v=d9fd946c'), y = crearReyes($('#reyEsc'), {quieta:quieto.matches});
+      const {crearReyes} = await import('./vendor/caja3d.js?v=a254f4d3'), y = crearReyes($('#reyEsc'), {quieta:quieto.matches}); await y.lista;
       $('#reyEsc').insertAdjacentHTML('beforeend', EN_REYES.map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean).map(p => `<button class="vp" data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><b class="num"><span>${esc(p.n)}</span>${money(p.p)}</b></button>`).join(''));
       y.seguir([...$('#reyEsc').querySelectorAll('.vp')].map(el => ({id:+el.dataset.v, el}))); $('#reyEsc').classList.add('lista');
       if (matchMedia('(pointer:fine)').matches && !quieto.matches) $('#reyes').addEventListener('pointermove', e => { const c = $('#reyes').getBoundingClientRect(); y.mouse((e.clientX - c.left) / c.width * 2 - 1, (e.clientY - c.top) / c.height * 2 - 1); }, {passive:true});
@@ -1328,7 +1328,7 @@ function montar(caja, cual, ids = [], alListo){
   const ob = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return; ob.disconnect();
     try {
-      const m = await import('./vendor/caja3d.js?v=d9fd946c'); await (cola = cola.then(libre)); const y = await m[cual](el, {quieta:quieto.matches});
+      const m = await import('./vendor/caja3d.js?v=a254f4d3'); const va = cola.then(libre).then(async () => { const y = await m[cual](el, {quieta:quieto.matches}); await y.lista; return y; }); cola = va.catch(() => {}); const y = await va;
       el.insertAdjacentHTML('beforeend', ids.map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean).map(p => `<button class="vp" data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><b class="num"><span>${esc(p.n)}</span>${money(p.p)}</b></button>`).join(''));
       y.seguir([...el.querySelectorAll('.vp')].map(b => ({id:+b.dataset.v, el:b}))); el.classList.add('lista');
       const marco = el.parentElement; if (conMouse) marco.addEventListener('pointermove', e => { const c = marco.getBoundingClientRect(); y.mouse((e.clientX - c.left) / c.width * 2 - 1, (e.clientY - c.top) / c.height * 2 - 1); }, {passive:true});
@@ -1373,7 +1373,7 @@ function pintarVerano(si, principal){
   const ob = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return; ob.disconnect();
     try {
-      const {crearVerano} = await import('./vendor/caja3d.js?v=d9fd946c'), y = crearVerano($('#verEsc'), {quieta:quieto.matches});
+      const {crearVerano} = await import('./vendor/caja3d.js?v=a254f4d3'), y = crearVerano($('#verEsc'), {quieta:quieto.matches}); await y.lista;
       const ps = EN_PLAYA.map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean);   // si algo se agota, queda en la escena pero sin precio
       $('#verEsc').insertAdjacentHTML('beforeend', ps.map(p => `<button class="vp" data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><b class="num"><span>${esc(p.n)}</span>${money(p.p)}</b></button>`).join(''));
       y.seguir([...$('#verEsc').querySelectorAll('.vp')].map(el => ({id:+el.dataset.v, el}))); $('#verEsc').classList.add('lista');
