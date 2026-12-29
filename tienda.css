@@ -417,10 +417,30 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 #reyEsc{z-index:0}#reyEsc::after{z-index:0}#reyEsc .vp{z-index:1}#reyEsc .vp:hover,#reyEsc .vp:focus-visible{z-index:2}#reyEsc .vp b{background:#ffd34f;color:#231a00}
 @media(max-width:900px){#reyEsc .vp b{font-size:.7rem;padding:2px 7px}}
 
-/* Juguetes virales */
-.jv{padding:clamp(22px,3vw,40px);border-radius:22px;background:#ffd94a;overflow:hidden}
-.jv .card{color:var(--ink)}
-.jv .sh{margin:0}.jv .sh h2{color:#231a00;font-size:clamp(2rem,3.4vw,3.1rem)}.jv .arrows button{background:#231a00;color:#ffd94a}
-.jvp{margin:8px 0 20px;font-size:1.1rem;color:#4a3a05}
-.jvb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.jvb .btn{flex:none;background:#231a00;color:#fff;box-shadow:none}
-.jvb button:not(.btn){min-height:48px;padding:0 18px;border:0;border-radius:99px;font:inherit;font-weight:600;background:#fff;color:#231a00;cursor:pointer}.jvb button:not(.btn):hover{background:#fff3c4}
+/* Juguetes virales: figuritas plateadas en el espacio, con los juguetes flotando */
+.jv{position:relative;isolation:isolate;padding:clamp(24px,3vw,44px);border-radius:22px;background:#090b26 url(img/jv-espacio.webp) center/cover;overflow:hidden;overflow:clip}
+.jvd{position:absolute;inset:0;z-index:-1;pointer-events:none}.jvd img{position:absolute;height:auto}
+.jv-saturno{width:clamp(110px,11.5vw,170px);left:57%;top:22px;animation:jvflota 11s ease-in-out infinite}.jvt .jv-cohete{flex:none;align-self:center;height:clamp(96px,10.5vw,158px);margin:0 clamp(14px,2vw,34px) 0 0;rotate:38deg;pointer-events:none;animation:jvflota 7s ease-in-out -2s infinite}.jv-planeta{width:clamp(130px,13vw,190px);right:15%;bottom:-74px}
+.jvd i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #9db4ff;animation:jvtitila 3.4s ease-in-out infinite}.jvd i:nth-child(1){left:35%;top:9%}.jvd i:nth-child(2){left:44%;top:24%;animation-delay:.7s}.jvd i:nth-child(3){left:73%;top:7%;animation-delay:1.3s}.jvd i:nth-child(4){left:96%;top:30%;animation-delay:2s}.jvd i:nth-child(5){left:2%;top:4%;animation-delay:2.5s}.jvd i:nth-child(6){left:66%;bottom:5%;animation-delay:.4s}
+@keyframes jvtitila{50%{opacity:.15;scale:.6}}@keyframes jvflota{50%{translate:0 -12px}}
+.jvh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.jvh>div:first-child{flex:0 1 auto;padding-bottom:26px}
+.jv h2{margin:0;color:#fff;font-size:clamp(2.5rem,4.6vw,4.4rem);line-height:.95;letter-spacing:-.045em}
+.jvp{margin:14px 0 0;max-width:30em;text-wrap:balance;font-size:1.15rem;font-weight:500;line-height:1.4;color:#e3e7ff}
+.jvt{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,18px);margin-bottom:12px;position:relative;z-index:1}
+.jvt button{flex:0 1 auto;padding:0;border:0;background:none;cursor:pointer;animation:jvgira 7s ease-in-out infinite}
+.jvt button:nth-of-type(2){animation-delay:-1.2s}.jvt button:nth-of-type(3){animation-delay:-3.1s}.jvt button:nth-of-type(4){animation-delay:-4.4s}.jvt button:nth-of-type(5){animation-delay:-2.2s}.jvt button:nth-of-type(6){animation-delay:-5.6s}
+.jvt img{display:block;width:auto;object-fit:contain;object-position:50% 100%;height:clamp(76px,8.6vw,126px);transition:scale .25s}.jvt button:nth-of-type(1) img{height:clamp(118px,13.2vw,196px)}.jvt button:nth-of-type(3) img{height:clamp(56px,6.2vw,92px)}.jvt button:hover img{scale:1.1}
+@keyframes jvgira{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(5deg)}}
+#juguetes:not(.va) :is(.jvd *,.jvt>*){animation-play-state:paused}
+.jv .card,.jv .card:hover{--ink:#17181c;--soft:#3d424c;--line2:rgb(23 24 28/.35);position:relative;padding:5px;border-radius:20px;color:#17181c;background:linear-gradient(128deg,#fdfdfe 0,#c3c9d2 17%,#eef0f3 33%,#aeb5c0 52%,#f6f7f9 68%,#bcc3cd 84%,#eceef2 100%);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 3px #949ba7,0 12px 22px -10px rgb(0 0 20/.9)}
+.jv .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgb(255 255 255/.75) 49%,transparent 60%) 130% 0/260% 100% no-repeat;transition:background-position .9s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.jv .card:hover{transform:translateY(-5px)}.jv .card:hover::after{background-position:-40% 0}}
+.jv .rail{padding:7px 2px 16px}.jv .pic{background:#fff;box-shadow:0 0 0 1.5px #8d95a2}.jv .card .price b{font-weight:700}
+.jv .step{background:#fff}.jv .step input{color:#17181c}.jv .add .btn{background:#17181c;color:#fff;box-shadow:none}
+.jvb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.jvb>.btn{flex:none;background:linear-gradient(#fff,#cfd5df);color:#10123a;box-shadow:none}
+.jvb>button:not(.btn){min-height:48px;padding:0 18px;border:0;border-radius:99px;font:inherit;font-weight:600;background:#3a3f9e;color:#fff;cursor:pointer}.jvb>button:not(.btn):hover{background:#4c52bd}
+.jvb .arrows{margin-left:auto}.jvb .arrows button{background:linear-gradient(#fff,#cfd5df);color:#10123a}
+@media(max-width:1240px){.jvt button:nth-of-type(6){display:none}}@media(min-width:901px) and (max-width:1100px){.jvt .jv-cohete{display:none}}
+@media(max-width:900px){.jvh{flex-direction:column;align-items:stretch;gap:20px}.jvh>div:first-child{padding:0}.jvt{justify-content:space-between;gap:4px}.jvt img{height:62px}.jvt button:nth-of-type(1) img{height:98px}.jvt button:nth-of-type(3) img{height:44px}.jvt button:nth-of-type(6){display:none}.jvb .arrows,.jv-planeta{display:none}.jv-saturno{width:84px;left:auto;right:10px;top:74px}.jvt .jv-cohete{position:absolute;height:52px;margin:0;right:39%;top:-12px}}
+@media(prefers-reduced-motion:reduce){.jvt>*,.jvd *{animation:none}.jv .card::after{display:none}}
+.rail.arrastra{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}.rail.arrastra *{cursor:grabbing}
