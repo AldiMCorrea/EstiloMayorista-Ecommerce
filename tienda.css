@@ -274,7 +274,7 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 .vidriera.converano{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto}
 .vidriera.converano:not(.conreyes) .v1{grid-row:auto;grid-column:1/-1}
 .vidriera.veranomain{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.veranomain .verano{grid-column:1/-1;min-height:470px}
-.ver-esc{position:absolute;inset:0;background:url(img/verano.webp?v=f6011bb6) center/cover no-repeat}.ver-esc.lista{background:none}
+.ver-esc{position:absolute;inset:0;background:url(img/verano.webp?v=7f02e018) center/cover no-repeat}.ver-esc.lista{background:none}
 .ver-esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ver-t{position:relative;z-index:1;width:min(40%,460px);padding:38px 0 0 40px;pointer-events:none}.ver-t button{pointer-events:auto}
 .verano h2{margin:0;font-size:clamp(2rem,3vw,2.7rem);font-weight:600;line-height:1;letter-spacing:-.04em;text-wrap:balance;color:#06283d}.veranomain .verano h2{font-size:clamp(2.1rem,3.7vw,3.5rem)}
@@ -287,7 +287,7 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 @media(max-width:900px){
   .vidriera.converano,.vidriera.veranomain{grid-template-columns:1fr;grid-template-rows:none}
   .verano,.veranomain .verano{flex-direction:column-reverse;align-items:stretch;min-height:0}
-  .ver-t{width:auto;padding:28px 22px 0}.ver-esc{position:relative;inset:auto;height:min(82vw,430px);margin-top:-6px;background-image:url(img/verano-m.webp?v=5fce9202)}
+  .ver-t{width:auto;padding:28px 22px 0}.ver-esc{position:relative;inset:auto;height:min(82vw,430px);margin-top:-6px;background-image:url(img/verano-m.webp?v=b4b6da5e)}
   .verano{background:linear-gradient(#4fbff0,#c9f1fb 70%)}.vp b{font-size:.74rem;padding:2px 8px}
 }
 .esc3{position:absolute;inset:0;display:block;background:center/cover no-repeat}.esc3.lista{background-image:none!important}
@@ -405,9 +405,9 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
   #bebeEsc .vp:is([data-v="2186"],[data-v="2271"],[data-v="1597"],[data-v="2709"],[data-v="184"],[data-v="2219"]) b{width:14px;height:14px;padding:0;font-size:0;line-height:0;border:3px solid #fff;background:#7d55f0}}
 
 /* Campamento */
-.camp{background:#17495d}#campEsc{background-image:url(img/camping.webp?v=073dd386)}
+.camp{background:#17495d}#campEsc{background-image:url(img/camping.webp?v=0d1924b9)}
 .camp .btn{background:#ff8a2b;color:#2a1200}
-@media(max-width:964px){#campEsc{background-image:url(img/camping-m.webp?v=b7bc4cac)}}
+@media(max-width:964px){#campEsc{background-image:url(img/camping-m.webp?v=9723aeaa)}}
 
 /* Fotos extra en la ficha */
 .vmas{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:8px}
