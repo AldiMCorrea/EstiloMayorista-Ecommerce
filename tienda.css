@@ -370,3 +370,22 @@ section{padding:clamp(26px,3vw,40px) var(--pad)}
 .rev li img,.rev li .ph{width:46px;height:46px;border-radius:10px;object-fit:cover}.rev li small{display:block;margin-top:2px;color:var(--soft);font-size:.86rem}.rev li b{font-weight:600}
 .done .ptot{white-space:pre-line;line-height:1.5;margin:12px 0 0;font-weight:600}
 @media(max-height:640px){.drawer .dh{padding:14px 22px 8px}.drawer .dh h3{font-size:1.35rem}.drawer .df{padding:10px 22px 14px}.drawer .row.tot b{font-size:1.6rem}.drawer .mmsg{font-size:.82rem}.pasos{padding-bottom:10px}}
+
+/* Sugerencias, favoritos y vistos hace poco */
+.search{position:relative}
+.sug{position:absolute;z-index:5;top:calc(100% + 8px);left:0;right:0;max-height:min(560px,calc(100dvh - var(--cab) - 66px));overflow:auto;padding:8px;border-radius:18px;background:#fff;color:#0b0b0c;box-shadow:0 0 0 1px rgb(16 14 21/.08),0 24px 50px -18px rgb(16 14 21/.45);overscroll-behavior:contain}
+.sug[hidden]{display:none}
+.sug [role=option]{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:12px;cursor:pointer;line-height:1.3}
+.sug [role=option]:hover,.sug [aria-selected=true]{background:#efe8ff}
+.sug span{flex:1;min-width:0;overflow-wrap:anywhere}.sug small{color:#5b5866}.sug .sc span{font-weight:600}
+.sug .sp img,.sug .sp .ph{width:48px;height:48px;flex:none;border-radius:10px;object-fit:cover;background:#f3f1f6;min-height:0;font-size:0}
+.sug .sp b{white-space:nowrap}.sug .st{justify-content:center;font-weight:600;color:#5a32c9}
+.card{position:relative}
+.fav{position:absolute;z-index:2;top:14px;right:14px;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3b3744;box-shadow:0 2px 10px rgb(16 14 21/.18);cursor:pointer}
+.fav svg{width:21px;height:21px}.fav[aria-pressed=true]{color:#7d55f0}.fav[aria-pressed=true] svg{fill:currentColor}
+.fav:focus-visible{outline:3px solid var(--lila2);outline-offset:2px}
+.barR .favBtn{position:relative;padding:0;display:grid;place-items:center}.barR .favBtn svg{width:20px;height:20px}
+.barR .favBtn .badge{background:var(--lav);color:var(--sobre)}
+.ficha>.fav{top:26px;right:auto;left:26px}
+@media(max-width:640px){.fav{top:10px;right:10px}.ficha>.fav{top:14px;left:14px}.barR{gap:8px}}
+@media(max-width:1100px){body:has(.sug:not([hidden])) :is(.botfab,.bothi,.tabbar){visibility:hidden}}
