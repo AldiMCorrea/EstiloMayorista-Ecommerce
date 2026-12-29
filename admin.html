@@ -215,6 +215,13 @@
         <div class="row" style="margin-top:12px"><button class="btn glass" type="button" id="iVer">Revisar lista</button><button class="btn" type="button" id="iOk" hidden></button><span class="msg" id="iMsg"></span></div>
         <div class="ilista" id="iLista"></div>
       </details>
+      <details class="card imp" id="paq">
+        <summary>Cargar paquete con fotos</summary>
+        <p class="hint">Elegí la carpeta del paquete (tiene <b>productos.json</b> y la carpeta <b>fotos</b>). Todo entra <b>oculto</b>, con su precio de venta y su costo. Lo que ya está cargado no se toca.</p>
+        <div class="row" style="margin:12px 0"><input id="qDir" type="file" webkitdirectory multiple aria-label="Carpeta del paquete"></div>
+        <div class="row"><button class="btn glass" type="button" id="qCinco" hidden>Probar con 5</button><button class="btn" type="button" id="qTodo" hidden></button><span class="msg" id="qMsg" role="status"></span></div>
+        <div class="ilista" id="qLista"></div>
+      </details>
       <p class="msg" id="pInfo" style="margin:0 0 10px"></p>
       <div class="phead"><span></span><span>Producto y categoría</span><span>Precio</span><span>Estado</span><span>Destacado</span><span>Etiqueta</span><span></span></div>
       <div class="prods" id="prods"></div>
@@ -617,12 +624,12 @@ setInterval(() => { if (!$('#vApp').hidden && !$('#tPedidos').hidden && !documen
 let PROD = [], RUB = [], SUB = [], SUBOPT = '', COSTO = {}, pShown = 50;
 async function cargarProductos(){
   $('#pInfo').textContent = 'Cargando productos…';
-  const [{ data: rs }, { data: ss }, { data: cs }, ...pages] = await Promise.all([
+  const [{ data: rs }, { data: ss }, ...pages] = await Promise.all([
     db.from('rubros').select('id,nombre').order('orden'),
     db.from('subrubros').select('id,rubro_id,nombre').order('orden'),
-    db.from('proveedor_items').select('producto_id,proveedor,proveedor_id,costo,stock,sku').range(0, 4999),
-    ...[0,1,2].map(i => db.from('productos').select('id,nombre,precio,rubro_id,subrubro_id,estado,foto,destacado,promo,fb_clics,ref').order('fb_clics', { ascending:false }).order('id').range(i*1000, i*1000+999))
+    ...[0,1,2,3,4].map(i => db.from('productos').select('id,nombre,precio,rubro_id,subrubro_id,estado,foto,destacado,promo,fb_clics,ref').order('fb_clics', { ascending:false }).order('id').range(i*1000, i*1000+999))
   ]);
+  const cs = (await Promise.all([0,1,2,3,4].map(i => db.from('proveedor_items').select('producto_id,proveedor,proveedor_id,costo,stock,sku').order('producto_id').range(i*1000, i*1000+999)))).flatMap(x => x.data || []);
   RUB = rs || []; SUB = ss || []; COSTO = Object.fromEntries((cs || []).map(c => [c.producto_id, c]));
   SUBOPT = RUB.map(r => `<optgroup label="${esc(r.nombre)}">${SUB.filter(x => x.rubro_id === r.id).map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('')}</optgroup>`).join('');
   PROD = pages.flatMap(p => p.data || []).map(p => ({ ...p, k: fold(p.nombre) }));
@@ -716,6 +723,51 @@ $('#iOk').onclick = async () => {
   } catch(err){ await cargarProductos(); IMP = []; b.hidden = true; m.className = 'msg err'; m.textContent = `Se cortó en ${hechos}: ${err.message}. Tocá “Revisar lista” y volvé a cargar: no se duplica.`; }
   b.disabled = false;
 };
+// ===== Paquete con fotos (productos.json + fotos/) =====
+let PAQ = null;
+const paqFaltan = () => PAQ.items.filter(x => { const p = PROD.find(p => p.ref === x.ref); return !p || !COSTO[p.id]; });
+function pintarPaquete(){
+  const f = paqFaltan(), rep = f.filter(x => PROD.some(p => p.ref !== x.ref && p.k === fold(x.nombre)));
+  $('#qCinco').hidden = f.length <= 5; $('#qTodo').hidden = !f.length; $('#qTodo').textContent = `Cargar ${f.length} ocultos`;
+  $('#qLista').innerHTML = rep.map(x => `<div><span>${esc(x.nombre)}</span><b class="num">${money(x.precio)}</b><small>Ya hay uno con el mismo nombre: revisalo antes de mostrarlo</small></div>`).join('');
+  return f;
+}
+async function leerPaquete(files){
+  const m = $('#qMsg'); m.className = 'msg err'; PAQ = null; $('#qCinco').hidden = $('#qTodo').hidden = true; $('#qLista').innerHTML = '';
+  const js = files.find(f => f.name === 'productos.json'); if (!js){ m.textContent = 'En esa carpeta no está productos.json.'; return; }
+  let d; try { d = JSON.parse(await js.text()); } catch { m.textContent = 'No pude leer productos.json.'; return; }
+  const fotos = new Map(files.filter(f => /\.jpg$/i.test(f.name)).map(f => [f.name, f])), refs = new Set();
+  const mal = (d.items || []).filter(x => { const rep = refs.has(x.ref); refs.add(x.ref); return rep || !/^[a-z]+:./.test(x.ref || '') || !x.nombre || !Number.isInteger(x.precio) || x.precio <= 0 || !SUB.some(s => s.id === x.sub && s.rubro_id === x.rubro) || (x.foto && !(fotos.has(x.foto) && fotos.has('m-' + x.foto))); });
+  if (!d.proveedor || !d.items?.length || mal.length){ m.textContent = mal.length ? `Hay ${mal.length} productos con datos o fotos que faltan. El primero: ${mal[0].nombre || 'sin nombre'}.` : 'El paquete está vacío.'; return; }
+  PAQ = { ...d, fotos }; const f = pintarPaquete();
+  m.className = 'msg'; m.textContent = f.length ? `${f.length} para cargar · ${d.items.length - f.length} ya cargados` : 'Todo este paquete ya está cargado.';
+}
+$('#qDir').onchange = e => leerPaquete([...e.target.files]);
+async function cargarPaquete(lista){
+  const m = $('#qMsg'), bs = [$('#qCinco'), $('#qTodo'), $('#qDir')]; bs.forEach(b => b.disabled = true); m.className = 'msg'; let hechos = 0;
+  const subir = async n => { const { error } = await db.storage.from('productos').upload(n, PAQ.fotos.get(n), { contentType:'image/jpeg', cacheControl:'31536000', upsert:true }); if (error) throw error; };
+  try {
+    for (let i = 0; i < lista.length; i += 10){
+      const lote = lista.slice(i, i + 10), ids = {};
+      m.textContent = `Cargando… ${hechos} de ${lista.length}. No cierres esta página.`;
+      lote.forEach(x => { const p = PROD.find(p => p.ref === x.ref); if (p) ids[x.ref] = p.id; });
+      const nuevos = lote.filter(x => !ids[x.ref]);
+      await Promise.all(nuevos.filter(x => x.foto).map(async x => { await subir(x.foto); await subir('m-' + x.foto); }));
+      if (nuevos.length){
+        const { data, error } = await db.from('productos').insert(nuevos.map(x => ({ nombre: x.nombre, precio: x.precio, rubro_id: x.rubro, subrubro_id: x.sub, foto: x.foto, estado: 'oculto', ref: x.ref }))).select('id,ref');
+        if (error) throw error; data.forEach(d => ids[d.ref] = d.id);
+      }
+      const { error } = await db.from('proveedor_items').upsert(lote.map(x => ({ producto_id: ids[x.ref], proveedor: PAQ.proveedor, proveedor_id: x.link || x.ref, sku: x.sku, costo: x.costo, nombre_original: x.original, actualizado: new Date().toISOString() })));
+      if (error) throw error;
+      hechos += lote.length;
+    }
+    await cargarProductos(); $('#po').value = 'inova'; $('#pe').value = 'oculto'; $('#pr').value = ''; $('#pq').value = ''; pintarProductos();
+    pintarPaquete(); m.textContent = `Listo: ${hechos} cargados, todos ocultos. Miralos en la lista de abajo.`;
+  } catch(err){ await cargarProductos(); pintarPaquete(); m.className = 'msg err'; m.textContent = `Se cortó en ${hechos}: ${err.message}. Volvé a tocar el botón: sigue desde ahí y no duplica.`; }
+  bs.forEach(b => b.disabled = false);
+}
+$('#qCinco').onclick = () => { const f = paqFaltan().filter(x => x.foto), k = Math.max(1, Math.floor(f.length / 5)); cargarPaquete([0,1,2,3,4].map(i => f[i * k]).filter(Boolean)); };
+$('#qTodo').onclick = () => cargarPaquete(paqFaltan());
 let pT; $('#pq').addEventListener('input', () => { clearTimeout(pT); pT = setTimeout(pintarProductos, 200); });
 $('#pr').addEventListener('change', () => pintarProductos()); $('#po').addEventListener('change', () => pintarProductos()); $('#pe').addEventListener('change', () => pintarProductos());
 $('#pMore').onclick = () => { pShown += 50; pintarProductos(false); };
