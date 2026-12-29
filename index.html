@@ -994,6 +994,8 @@ const sub = id => SUBS.find(x => x.id === id);
 const catDe = p => sub(p.s) && sub(p.s).n !== 'Varios' ? sub(p.s).n : rub(p.r).n;
 const COR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.500 15.500 3.500 9.300A4.700 4.700 0 0 1 12 6.600a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.200-8.500 11.200Z"/></svg>';
 const favBoton = p => `<button class="fav" data-fav="${p.id}" aria-pressed="${FAV.includes(p.id)}" aria-label="Guardar ${esc(p.n)} en favoritos">${COR}</button>`;
+// Filas largas: las tarjetas se agregan de a tandas, antes de que se llegue al borde
+function sumar(r, hasta){ const n = r.children.length; if (r.resto && n < hasta && n < r.resto.length) r.insertAdjacentHTML('beforeend', r.resto.slice(n, hasta).map(tarjeta).join('')); }
 function tarjeta(p){
   return `<article class="card${p.ag ? ' sold' : ''}">
     <button class="pic" data-v="${p.id}" aria-label="Ver ${esc(p.n)}">${foto(p.foto, p.n)}${p.ag ? '<span class="promo out">Agotado</span>' : p.promo ? `<span class="promo">${esc(p.promo)}</span>` : ''}</button>${favBoton(p)}
@@ -1183,10 +1185,10 @@ function pintarDestacados(){
   const d = [...hay].sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics)).slice(0, 13), e = d.shift();
   if (e){ $('#estrella').dataset.v = e.id; $('#estrella').innerHTML = `${foto(e.foto, '')}<span><strong>${esc(e.n)}</strong><b class="num">${money(e.p)}</b><em>Ver producto</em></span>`; }
   $('#rail').innerHTML = d.map(tarjeta).join('');
-  const jv = P.filter(p => JUG_VIRALES.has(p.id) && !p.ag), dia = Math.floor(Date.now() / 864e5), azar = p => (p.id * 7919 + dia * 104729) * 48271 % 65537, jv15 = jv.filter(p => p.foto).sort((a, b) => azar(a) - azar(b)).slice(0, 15);   // cada día, otros 15 mezclados
+  const jv = P.filter(p => JUG_VIRALES.has(p.id) && !p.ag), dia = Math.floor(Date.now() / 864e5), azar = p => (p.id * 7919 + dia * 104729) * 48271 % 65537, jvMix = [...jv].sort((a, b) => !a.foto - !b.foto || azar(a) - azar(b));   // cada día en otro orden; los que no tienen foto, al final
   const JT = {422:[218,360],200:[264,360],146:[264,360],4:[360,217],302:[360,315],187:[360,326]};   // juguetes 3D flotando (img/jv-número.webp)
   $('#jvToys').innerHTML = '<img class="jv-cohete" src="img/jv-cohete.webp" width="149" height="360" alt="" loading="lazy">' + [422, 200, 4, 146, 302, 187].map(id => P.find(p => p.id === id && !p.ag)).filter(Boolean).map(p => `<button data-v="${p.id}" aria-label="Ver ${esc(p.n)}, ${money(p.p)}"><img src="img/jv-${p.id}.webp" width="${JT[p.id][0]}" height="${JT[p.id][1]}" alt="" loading="lazy"></button>`).join('');
-  $('#juguetes').hidden = jv.length < 4; $('#rail5').innerHTML = jv15.map(tarjeta).join(''); $('#jvTodo').textContent = `Ver los ${jv.length}`;
+  $('#juguetes').hidden = jv.length < 4; { const r = $('#rail5'); r.innerHTML = ''; r.scrollLeft = 0; r.resto = jvMix; sumar(r, 15); } $('#jvTodo').textContent = `Ver los ${jv.length}`;
   const vir = P.filter(p => p.s === 'virales' && !p.ag);
   $('#virales').hidden = vir.length < 4;
   const v3 = vir.filter(p => p.foto && p.id !== e?.id && !JUG_VIRALES.has(p.id)).sort((a,b) => (b.dest - a.dest) || (b.clics - a.clics)).slice(0, 15);
@@ -1205,11 +1207,13 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const paso1 = r => r.children[1] ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth;
 document.querySelectorAll('.arrows').forEach(a => a.addEventListener('click', e => {
   const b = e.target.closest('[data-dir]'), r = document.getElementById(a.dataset.rail); if (!b || !r.children.length) return;
-  const col = paso1(r), ven = Math.max(1, Math.floor(r.clientWidth / col + .15)), fin = Math.max(0, r.children.length - ven), va = r.meta ?? Math.round(r.scrollLeft / col);
+  const col = paso1(r), ven = Math.max(1, Math.floor(r.clientWidth / col + .15)), total = r.resto ? r.resto.length : r.children.length, fin = Math.max(0, total - ven), va = r.meta ?? Math.round(r.scrollLeft / col);
   r.meta = +b.dataset.dir > 0 ? (va >= fin ? 0 : Math.min(va + ven, fin)) : (va <= 0 ? fin : Math.max(va - ven, 0));
-  r.scrollTo({left: r.meta * col, behavior: quieto.matches ? 'auto' : 'smooth'});
+  sumar(r, r.meta + ven * 3);
+  r.scrollTo({left: r.meta * col, behavior: quieto.matches || Math.abs(r.meta - r.scrollLeft / col) > ven * 4 ? 'instant' : 'smooth'});   // los saltos largos, sin recorrer todo
   clearTimeout(r.reloj); r.reloj = setTimeout(() => { r.meta = null; }, 1100);
 }));
+$('#rail5').addEventListener('scroll', e => { const r = e.currentTarget; if (r.scrollLeft + r.clientWidth * 3 > r.scrollWidth) sumar(r, r.children.length + 15); }, {passive:true});
 // Con el mouse también se puede arrastrar
 document.querySelectorAll('.rail').forEach(r => {
   let x0 = null, s0 = 0, movio = false;
